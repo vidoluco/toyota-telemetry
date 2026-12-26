@@ -1,0 +1,78 @@
+import type { CountyProps, ExplorePoi, ExploreState } from '../../api/types'
+import { COUNTY_STATUS, POI_STATUS, isSeen, minutes, monthsLabel, sourceHost } from '../../lib/explore'
+import { Glyph } from './ui'
+
+export function SeenSwitch({ poi, onMark }: { poi: ExplorePoi; onMark: (p: ExplorePoi, on: boolean) => void }) {
+  const on = isSeen(poi.status)
+  return <button type="button" className="btn" aria-pressed={on} aria-label={`Already seen: ${poi.name}`} onClick={() => onMark(poi, !on)}><Tick on={on} />Already seen</button>
+}
+
+function Tick({ on }: { on: boolean }) {
+  return <span aria-hidden="true" className={`tickbox ${on ? 'is-on' : ''}`}>{on ? '✓' : ''}</span>
+}
+
+/** The part of a place worth reading: shared by the card and the stops of a trip. */
+export function PlaceStory({ poi }: { poi: ExplorePoi }) {
+  const sources = poi.sources.map((url) => ({ url, host: sourceHost(url) })).filter((s) => s.host)
+  return (
+    <div className="grid gap-2.5">
+      <p className="leading-relaxed">{poi.story}</p>
+      {poi.tip && <p className="tip"><span className="font-semibold">Local tip.</span> {poi.tip}</p>}
+      {poi.closure && <p className="notice">{poi.closure}</p>}
+      {sources.length > 0 && (
+        <p className="small flex flex-wrap items-center gap-x-3">Sources:
+          {sources.map((s) => <a key={s.url} className="underline tapline" href={s.url} target="_blank" rel="noreferrer">{s.host}</a>)}
+        </p>
+      )}
+    </div>
+  )
+}
+
+export function PoiCard({ poi, state, onMark, onCounty }: { poi: ExplorePoi; state: ExploreState; onMark: (p: ExplorePoi, on: boolean) => void; onCounty: (code: string) => void }) {
+  const county = state.counties.features.find((f) => f.properties.code === poi.county)?.properties.name ?? poi.county
+  const label = (id: string) => state.categories.find((c) => c.id === id)?.label ?? id
+  return (
+    <div className="grid gap-3">
+      <div>
+        {poi.name_local && poi.name_local !== poi.name && <div className="text-dim" lang={state.country?.code.toLowerCase()}>{poi.name_local}</div>}
+        <div className="small mt-1">{poi.town}, <button type="button" className="underline tapline" onClick={() => onCounty(poi.county)}>{county}</button> · {POI_STATUS[poi.status]}</div>
+      </div>
+      <div className="flex flex-wrap gap-1.5">{poi.categories.map((c) => <span key={c} className="chip inline-flex items-center gap-1"><Glyph category={c} className="w-3.5 h-3.5" />{label(c)}</span>)}</div>
+      <PlaceStory poi={poi} />
+      <dl className="grid grid-cols-2 gap-2">
+        <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Good months</dt><dd className="font-semibold">{monthsLabel(poi.months)}</dd></div>
+        <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Time to visit</dt><dd className="font-semibold">{minutes(poi.visit_min)}</dd></div>
+      </dl>
+      <div><SeenSwitch poi={poi} onMark={onMark} /></div>
+    </div>
+  )
+}
+
+export function CountyCard({ county, state, onMark, onPoi, onPlan }: {
+  county: CountyProps; state: ExploreState; onMark: (code: string, on: boolean) => void; onPoi: (id: string) => void; onPlan: (code: string) => void
+}) {
+  const places = state.pois.filter((p) => p.county === county.code).sort((a, b) => Number(isSeen(a.status)) - Number(isSeen(b.status)) || b.must - a.must || a.name.localeCompare(b.name))
+  const fromTrips = county.status === 'stopped' && !county.marked
+  return (
+    <div className="grid gap-3">
+      <p className="text-dim">{COUNTY_STATUS[county.status]}{county.explored_pct > 0 ? `, about ${Math.max(1, Math.round(county.explored_pct))}% of it driven` : ''}. {county.pois_seen} of {county.pois} places seen.</p>
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" className="btn on" onClick={() => onPlan(county.code)}>Plan a trip here</button>
+        <button type="button" className="btn" aria-pressed={county.marked} onClick={() => onMark(county.code, !county.marked)}><Tick on={county.marked} />Already seen</button>
+      </div>
+      {!county.marked && <p className="small">{fromTrips ? 'One of your trips ended here. ' : ''}Tick it as already seen to tick all its places too.</p>}
+      {places.length > 0 && (
+        <ul className="grid gap-0.5 -mx-2">
+          {places.map((p) => (
+            <li key={p.id}>
+              <button type="button" className="row-button" onClick={() => onPoi(p.id)}>
+                <span className="grid place-items-center w-7 h-7 rounded-full shrink-0" style={isSeen(p.status) ? { background: 'var(--color-ev)', color: '#032018' } : { border: '1.5px solid var(--color-accel)', color: 'var(--color-accel)' }}><Glyph category={p.categories[0]} className="w-4 h-4" /></span>
+                <span className="min-w-0 flex-1"><span className="block font-medium truncate">{p.name}</span><span className="small block truncate">{p.town} · {POI_STATUS[p.status]}</span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

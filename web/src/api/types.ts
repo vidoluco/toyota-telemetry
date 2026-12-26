@@ -238,3 +238,47 @@ export type ConsumptionReport = {
   monthly: MonthConsumption[]
   overall: ConsumptionBucket
 }
+
+// ---- explore: what is left to see, and trips to go and see it
+export type CountyStatus = 'stopped' | 'crossed' | 'new'
+export type PoiStatus = 'seen' | 'stopped' | 'passed' | 'new'
+export type ExploreHub = { id: string; name: string; county: string; lat: number; lon: number }
+export type ExplorePoi = {
+  id: string; name: string; name_local: string; county: string; town: string; lat: number; lon: number
+  categories: string[]; story: string; tip: string; visit_min: number; months: number[]; closure: string | null
+  must: 1 | 2 | 3; wikidata: string | null; sources: string[]
+  status: PoiStatus; marked: boolean | null
+}
+export type CountyProps = { code: string; name: string; status: CountyStatus; explored_pct: number; pois: number; pois_seen: number; marked: boolean }
+export type CountyCollection = GeoJSON.FeatureCollection<GeoJSON.Polygon | GeoJSON.MultiPolygon, CountyProps>
+export type ExploreCoverage = { counties_total: number; counties_stopped: number; counties_crossed: number; area_pct: number; pois_total: number; pois_seen: number }
+export type ExploreState = {
+  available: boolean
+  country: { code: string; name: string } | null
+  history_since: string | null
+  start: { hub_id: string; name: string } | null
+  hubs: ExploreHub[]
+  categories: { id: string; label: string; count: number }[]
+  coverage: ExploreCoverage
+  counties: CountyCollection
+  explored: GeoJSON.FeatureCollection<GeoJSON.Polygon | GeoJSON.MultiPolygon>
+  pois: ExplorePoi[]
+}
+export type ExploreCountyMark = { code: string; status: CountyStatus; marked: boolean }
+export type ExplorePlanRequest = {
+  days: number; start?: string; text?: string; categories?: string[]; county?: string
+  month?: number; include_seen?: boolean; max_drive_h?: number; avoid?: string[]
+}
+export type Understood = { categories: string[]; county: string | null; terms: string[]; days: number | null }
+export type PlanPoint = { id: string; name: string; lat: number; lon: number }
+export type PlanLeg = { from_id: string; to_id: string; km: number; min: number; line: [number, number][] }
+export type PlanStop = { order: number; poi: ExplorePoi; arrive_after_min: number }
+export type PlanDay = {
+  day: number; from: PlanPoint; to: PlanPoint; overnight: string | null
+  drive_min: number; visit_min: number; km: number; legs: PlanLeg[]; stops: PlanStop[]; gmaps_url: string
+}
+export type PlanRoute = {
+  id: string; title: string; why: string; new_counties: string[]; total_km: number; total_drive_min: number; total_visit_min: number
+  days: PlanDay[]; warnings: string[]
+}
+export type ExplorePlan = { understood: Understood; routes: PlanRoute[]; message: string | null }

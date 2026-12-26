@@ -8,6 +8,7 @@ import { clearApiCache, useApi } from './lib/useApi'
 import { Commute } from './pages/Commute'
 import { Consumption } from './pages/Consumption'
 import { Driver } from './pages/Driver'
+import { Explore } from './pages/Explore'
 import { Insights } from './pages/Insights'
 import { Places } from './pages/Places'
 import { Tank } from './pages/Tank'
@@ -21,7 +22,7 @@ const spring = { type: 'spring', bounce: 0, duration: 0.35 } as const
 
 export default function App() {
   const loc = useLocation()
-  const isMap = loc.pathname.startsWith('/map')
+  const isMap = loc.pathname.startsWith('/map') || loc.pathname.startsWith('/explore')
   return (
     <div className="h-full flex flex-col">
       <TopBar />
@@ -38,6 +39,7 @@ export default function App() {
             <Routes location={loc}>
               <Route path="/" element={<Overview />} />
               <Route path="/map" element={<MapPage />} />
+              <Route path="/explore" element={<Explore />} />
               <Route path="/trips" element={<Trips />} />
               <Route path="/trips/:id" element={<TripDetail />} />
               <Route path="/driver" element={<Driver />} />
@@ -76,6 +78,8 @@ function TopBar() {
   const nav = useRef<HTMLElement>(null)
   // Phone: the tab strip scrolls sideways, so bring the current page's tab into view.
   useEffect(() => { nav.current?.querySelector('.active')?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' }) }, [pathname])
+  // Explore looks at everything ever driven: a date range there would be a control that does nothing.
+  const ranged = !pathname.startsWith('/explore')
   const year = vehicle?.manufactured?.slice(0, 4)
   return (
     <header className="material sticky top-0 z-30 border-x-0 border-t-0 rounded-none">
@@ -85,17 +89,17 @@ function TopBar() {
           <span className="small hidden sm:inline">{[year, vehicle?.color].filter(Boolean).join(' · ')}</span>
         </NavLink>
         <nav ref={nav} className="order-3 xl:order-2 w-full xl:w-auto flex items-center gap-0.5 text-sm overflow-x-auto no-scrollbar -mx-1 px-1 xl:mx-0 xl:px-0">
-          {([['/', 'Overview'], ['/map', 'Map'], ['/trips', 'Trips'], ['/places', 'Places'], ['/driver', 'Driver'], ['/tank', 'Tank'], ['/consumption', 'Consumption'], ['/insights', 'Insights']] as [string, string][]).map(([to, label]) => (
+          {([['/', 'Overview'], ['/map', 'Map'], ['/explore', 'Explore'], ['/trips', 'Trips'], ['/places', 'Places'], ['/driver', 'Driver'], ['/tank', 'Tank'], ['/consumption', 'Consumption'], ['/insights', 'Insights']] as [string, string][]).map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>{label}</NavLink>
           ))}
         </nav>
         <div className="order-2 xl:order-3 ml-auto flex items-center gap-2">
-          <div className="hidden xl:block"><RangePicker /></div>
+          {ranged && <div className="hidden xl:block"><RangePicker /></div>}
           <SettingsButton />
           <SyncButton />
         </div>
         {/* Below xl the header cannot hold tabs and range in one row: the range gets its own row. */}
-        <div className="order-4 w-full xl:hidden"><RangePicker /></div>
+        {ranged && <div className="order-4 w-full xl:hidden"><RangePicker /></div>}
       </div>
     </header>
   )

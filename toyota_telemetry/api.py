@@ -9,15 +9,15 @@ import secrets
 import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlencode
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, StrictBool, field_validator
 
-from toyota_telemetry import analytics, insights, places, store, streets, tank
+from toyota_telemetry import analytics, explore, insights, places, planner, store, streets, tank
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIST = ROOT / "web" / "dist"
@@ -90,6 +90,35 @@ class ManualFill(BaseModel):
     price_per_l: float | None = None
     odometer_km: int | None = None
     note: str | None = None
+
+
+class PoiMark(BaseModel):
+    seen: StrictBool | None
+
+
+class CountyMark(BaseModel):
+    seen: Literal[True] | None
+
+
+class PlanRequest(BaseModel):
+    """``days`` may be left out when the text says it ("un weekend")."""
+
+    days: float | None = None
+    start: str | None = None
+    text: str | None = Field(None, max_length=500)
+    categories: list[Literal[tuple(explore.CATEGORIES)]] | None = None
+    county: str | None = None
+    month: int | None = Field(None, ge=1, le=12)
+    include_seen: StrictBool = False
+    max_drive_h: float | None = Field(None, gt=0, le=24, allow_inf_nan=False)
+    avoid: list[str] | None = None
+
+    @field_validator("days")
+    @classmethod
+    def known_length(cls, v: float | None) -> float | None:
+        if v is not None and v not in planner.DAYS:
+            raise ValueError("days must be 0.5 or a whole number from 1 to 7")
+        return v
 
 
 @app.get("/api/demo")
@@ -249,6 +278,38 @@ def get_weeks() -> Any:
 @app.get("/api/insights")
 def get_insights(week: str | None = None) -> Any:
     return insights.digest(db(), date.fromisoformat(week) if week else None)
+
+
+# ---- explore: what is left to see, and road trips to it
+
+
+@app.get("/api/explore")
+def get_explore() -> Any:
+    return JSONResponse(explore.overview(db()))
+
+
+@app.put("/api/explore/pois/{poi_id}")
+def put_explore_poi(poi_id: str, body: PoiMark) -> Any:
+    p = explore.mark_poi(db(), poi_id, body.seen)
+    if p is None:
+        raise HTTPException(404, "unknown place")
+    return p
+
+
+@app.put("/api/explore/counties/{code}")
+def put_explore_county(code: str, body: CountyMark) -> Any:
+    c = explore.mark_county(db(), code, body.seen)
+    if c is None:
+        raise HTTPException(404, "unknown county")
+    return c
+
+
+@app.post("/api/explore/plan")
+def post_explore_plan(body: PlanRequest) -> Any:
+    try:
+        return JSONResponse(planner.plan(explore.state(db()), **body.model_dump()))
+    except planner.UnknownId as e:
+        raise HTTPException(404, str(e)) from e
 
 
 @app.post("/api/sync")

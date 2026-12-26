@@ -1,5 +1,6 @@
 import type {
-  Chain, Commute, ConsumptionReport, DateRange, Digest, EventCollection, Fill, Heatmap, Hotspot, Journey, Monthly, Place, RouteCollection,
+  Chain, Commute, ConsumptionReport, DateRange, Digest, EventCollection, ExploreCountyMark, ExplorePlan, ExplorePlanRequest, ExplorePoi, ExploreState,
+  Fill, Heatmap, Hotspot, Journey, Monthly, Place, RouteCollection,
   Settings, Street, StreetCollection, Summary, SyncResult, Tank, Trip, TripDetail, Vehicle, Week,
 } from './types'
 
@@ -10,10 +11,25 @@ function qs(params: Record<string, string | number | boolean | undefined>): stri
   return s ? `?${s}` : ''
 }
 
+/** What the server said went wrong, when it said it in plain text. FastAPI puts it in `detail`. */
+async function detailOf(res: Response): Promise<string | null> {
+  try {
+    const body = (await res.json()) as { detail?: unknown }
+    if (typeof body.detail === 'string') return body.detail
+    if (Array.isArray(body.detail)) return (body.detail as { msg?: string }[]).map((d) => d.msg).filter(Boolean).join('. ') || null
+  } catch { /* not JSON: nothing to quote */ }
+  return null
+}
+
 async function http<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, { headers: { 'content-type': 'application/json' }, ...init })
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} on ${path}`)
-  return (await res.json()) as T
+  if (!res.ok) throw new Error((await detailOf(res)) ?? `${res.status} ${res.statusText} on ${path}`)
+  try {
+    return (await res.json()) as T
+  } catch {
+    // A server that does not know the route answers with the dashboard page itself.
+    throw new Error(`The server does not know ${path.split('?')[0]}. It is probably an older version: update it and restart it.`)
+  }
 }
 
 type Api = {
@@ -43,6 +59,10 @@ type Api = {
   weeks(): Promise<Week[]>
   insights(week?: string): Promise<Digest>
   consumption(): Promise<ConsumptionReport>
+  explore(): Promise<ExploreState>
+  markPoi(id: string, seen: boolean | null): Promise<ExplorePoi>
+  markCounty(code: string, seen: true | null): Promise<ExploreCountyMark>
+  planTrip(body: ExplorePlanRequest): Promise<ExplorePlan>
 }
 
 const live: Api = {
@@ -72,6 +92,10 @@ const live: Api = {
   weeks: () => http('/insights/weeks'),
   insights: (week) => http(`/insights${qs({ week })}`),
   consumption: () => http('/consumption'),
+  explore: () => http('/explore'),
+  markPoi: (id, seen) => http(`/explore/pois/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
+  markCounty: (code, seen) => http(`/explore/counties/${encodeURIComponent(code)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
+  planTrip: (body) => http('/explore/plan', { method: 'POST', body: JSON.stringify(body) }),
 }
 
 export const api: Api = live

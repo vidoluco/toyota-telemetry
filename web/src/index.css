@@ -112,3 +112,63 @@ table.trips tr.row:hover td { background: rgb(255 255 255 / 0.035); cursor: poin
 @media (prefers-contrast: more) {
   .material, .material-light, .panel { background: #0b0f14; border-color: rgb(255 255 255 / 0.35); }
 }
+
+/* ---- Explore */
+.field-area, .field-select {
+  width: 100%; background: rgb(0 0 0 / 0.3); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 10px; color: var(--color-ink); font: inherit; font-size: 1rem;
+}
+.field-area { padding: 0.65rem 0.75rem; resize: none; line-height: 1.4; }
+.field-select { padding: 0 0.6rem; height: 40px; }
+.field-area::placeholder { color: #7d8999; }
+.field-area:focus, .field-select:focus { outline: none; border-color: rgb(46 230 183 / 0.7); }
+.tick { width: 20px; height: 20px; accent-color: var(--color-ev); }
+
+.explore :is(button, a, select, summary, input):focus-visible { outline: 2px solid var(--color-ev); outline-offset: 2px; }
+.explore .btn { white-space: nowrap; }
+.explore .btn:disabled { opacity: 0.55; cursor: default; }
+.explore .btn.quiet { background: none; border-color: transparent; color: var(--color-dim); }
+.explore .btn.quiet:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.06); }
+.explore .btn.primary { justify-content: center; min-height: 46px; font-size: 1rem; background: var(--color-ev); border-color: transparent; color: #03211a; }
+.explore .btn.primary:hover { background: #55edc6; }
+.explore .btn.square { justify-content: center; min-width: 36px; padding-inline: 0; min-height: 36px; }
+.explore .chip svg { opacity: 0.85; }
+
+.explore .option { display: block; width: 100%; text-align: left; padding: 0.9rem 1rem; border-radius: 14px; background: rgb(255 255 255 / 0.05); border: 1px solid var(--color-line); cursor: pointer; transition: background 120ms ease-out, transform 90ms ease-out; }
+.explore .option:hover { background: rgb(255 255 255 / 0.09); }
+.explore .option:active { transform: scale(0.99); }
+.explore .row-button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 48px; padding: 0.3rem 0.5rem; border-radius: 10px; text-align: left; cursor: pointer; }
+.explore .row-button:hover { background: rgb(255 255 255 / 0.06); }
+.explore .tickbox { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid currentColor; font-size: 11px; line-height: 1; }
+.explore .tickbox.is-on { background: var(--color-ev); border-color: var(--color-ev); color: #03211a; }
+.explore .tip { background: rgb(255 255 255 / 0.05); border-radius: 10px; padding: 0.55rem 0.75rem; }
+.explore .notice { background: rgb(255 178 36 / 0.12); color: #ffcf73; border-radius: 10px; padding: 0.55rem 0.75rem; }
+
+/* One segment per county. */
+.gauge { display: flex; gap: 2px; height: 14px; }
+.gauge span { flex: 1; border-radius: 2px; background: rgb(255 255 255 / 0.1); }
+.gauge .is-stopped { background: var(--color-ev); }
+.gauge .is-crossed { background: rgb(46 230 183 / 0.36); }
+
+/* A day read top to bottom: the road is the line, the stops hang on it. */
+.line { position: relative; padding-left: 36px; }
+.line::before { content: ""; position: absolute; left: 12px; top: 12px; bottom: 12px; width: 2px; background: rgb(124 199 255 / 0.4); }
+.line > li { position: relative; }
+.line .pin { position: absolute; left: -36px; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #7cc7ff; color: #07131f; font-weight: 700; font-size: 0.85rem; box-shadow: 0 0 0 4px #10151c; }
+.line .pin.hub { left: -29px; top: 5px; width: 12px; height: 12px; background: #10151c; border: 3px solid #7cc7ff; }
+.line .line-end { display: flex; align-items: baseline; gap: 0.75rem; font-weight: 600; }
+.line .hop { padding: 0.7rem 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-dim); }
+
+.sheet { border-radius: 18px 18px 0 0; border-bottom: 0; }
+.sheet-handle { height: 28px; flex: none; display: grid; place-items: center; touch-action: none; cursor: grab; width: 100%; position: relative; }
+.sheet-handle::before { content: ""; position: absolute; inset: -16px 0 0; }
+.sheet-handle span { width: 40px; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 0.28); }
+
+@media (max-width: 767px) {
+  .field-area, .field-select { font-size: 16px; }
+  .field-select { height: 46px; }
+  .explore .btn, .explore .btn.square { min-height: 44px; min-width: 44px; justify-content: center; }
+  .explore .tapline { padding-block: 14px; margin-block: -14px; display: inline-block; }
+  .explore .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  /* The map credits stay readable above the sheet. */
+  .explore .maplibregl-ctrl-bottom-right { bottom: var(--sheet, 0); }
+}
