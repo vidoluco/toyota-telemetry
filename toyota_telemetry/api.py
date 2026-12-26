@@ -100,6 +100,10 @@ class CountyMark(BaseModel):
     seen: Literal[True] | None
 
 
+class HomeChoice(BaseModel):
+    hub_id: str | None
+
+
 class PlanRequest(BaseModel):
     """``days`` may be left out when the text says it ("un weekend")."""
 
@@ -288,6 +292,13 @@ def get_explore() -> Any:
     return JSONResponse(explore.overview(db()))
 
 
+@app.put("/api/explore/home")
+def put_explore_home(body: HomeChoice) -> Any:
+    if not explore.set_home(db(), body.hub_id):
+        raise HTTPException(404, "unknown town")
+    return JSONResponse(explore.overview(db()))
+
+
 @app.put("/api/explore/pois/{poi_id}")
 def put_explore_poi(poi_id: str, body: PoiMark) -> Any:
     p = explore.mark_poi(db(), poi_id, body.seen)
@@ -307,9 +318,12 @@ def put_explore_county(code: str, body: CountyMark) -> Any:
 @app.post("/api/explore/plan")
 def post_explore_plan(body: PlanRequest) -> Any:
     try:
-        return JSONResponse(planner.plan(explore.state(db()), **body.model_dump()))
+        answer = planner.plan(explore.state(db()), **body.model_dump())
     except planner.UnknownId as e:
         raise HTTPException(404, str(e)) from e
+    for route in answer["routes"]:
+        route["fuel"] = analytics.fuel_for(db(), route["total_km"])
+    return JSONResponse(answer)
 
 
 @app.post("/api/sync")

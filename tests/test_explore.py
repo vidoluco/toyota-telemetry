@@ -150,7 +150,7 @@ def test_overview_figures(conn):
     o = explore.overview(conn)
     assert o["available"] is True and o["country"] == {"code": "TL", "name": "Testland"}
     assert o["history_since"] == "2026-05-01"
-    assert o["start"] == {"hub_id": "hub-alpha", "name": "Alpha City"}
+    assert o["start"] == {"hub_id": "hub-alpha", "name": "Alpha City", "chosen": False}
     c = o["coverage"]
     assert (c["counties_total"], c["counties_stopped"], c["counties_crossed"], c["pois_total"], c["pois_seen"]) == (6, 2, 1, 5, 2)
     assert 0 < c["area_pct"] < 15
@@ -164,7 +164,7 @@ def test_home_position_never_leaves(conn):
     o = explore.overview(conn)
     del o["pois"], o["hubs"]
     assert "casa" not in json.dumps(o).lower()
-    assert set(o["start"]) == {"hub_id", "name"}
+    assert set(o["start"]) == {"hub_id", "name", "chosen"}
 
 
 def test_a_place_the_user_calls_home_moves_the_start_at_once(conn):
@@ -330,6 +330,36 @@ def test_trips_elsewhere_get_no_guide(client, conn):
 def test_an_empty_database_gets_no_guide(client, conn):
     conn.executescript("DELETE FROM trips; DELETE FROM route_points; DELETE FROM places")
     assert client.get("/api/explore").json()["available"] is False
+
+
+def test_the_town_chosen_as_home_is_the_start(client):
+    before = client.get("/api/explore").json()
+    town = next(h for h in before["hubs"] if h["id"] != before["start"]["hub_id"])
+    after = client.put("/api/explore/home", json={"hub_id": town["id"]}).json()
+    assert after["start"] == {"hub_id": town["id"], "name": town["name"], "chosen": True}
+    assert after["coverage"] == before["coverage"]
+    assert client.put("/api/explore/home", json={"hub_id": None}).json()["start"] == before["start"]
+    assert client.put("/api/explore/home", json={"hub_id": "hub-nowhere"}).status_code == 404
+
+
+def test_a_chosen_home_works_before_the_first_trip(client, conn):
+    conn.executescript("DELETE FROM trips; DELETE FROM route_points; DELETE FROM places")
+    empty = client.get("/api/explore").json()
+    assert empty["available"] is False and empty["home_choices"]
+    o = client.put("/api/explore/home", json={"hub_id": empty["home_choices"][0]["id"]}).json()
+    assert o["available"] is True and o["history_since"] is None and o["coverage"]["pois_seen"] == 0
+    assert client.post("/api/explore/plan", json={"days": 2}).json()["routes"]
+
+
+def test_the_shipped_places_are_complete():
+    folder = Path(explore.__file__).parent / "guides"
+    guide = json.loads((folder / "ro.json").read_text(encoding="utf-8"))
+    counties = {f["properties"]["code"] for f in json.loads((folder / "ro_counties.geojson").read_text(encoding="utf-8"))["features"]}
+    ids = [p["id"] for p in guide["pois"]]
+    assert len(ids) == len(set(ids))
+    assert {p["county"] for p in guide["pois"]} == {h["county"] for h in guide["hubs"]} == counties
+    for p in guide["pois"]:
+        assert set(p["categories"]) <= set(explore.CATEGORIES) and p["sources"] and 40 <= len(p["story"].split()) <= 90, p["id"]
 
 
 def test_the_shipped_county_file_fits_the_reader():

@@ -192,6 +192,18 @@ def trip_detail(conn: sqlite3.Connection, trip_id: str) -> dict[str, Any] | None
     return d
 
 
+def fuel_for(conn: sqlite3.Connection, km: float) -> dict[str, Any] | None:
+    """What a drive of this length should burn and cost, from this driver's own average. None before the first trip."""
+    r = conn.execute("SELECT SUM(fuel_ml) ml, SUM(length_m) m FROM trips WHERE fuel_ml IS NOT NULL").fetchone()
+    if not r["m"] or not r["ml"]:
+        return None
+    settings = get_settings(conn)
+    per_100km = r["ml"] / r["m"] * 100
+    litres = km * per_100km / 100
+    return {"litres": round(litres, 1), "cost": _cost(litres, settings), "currency": settings["currency"],
+            "l_per_100km": round(per_100km, 2), "price_known": settings["fuel_price_source"] != "default"}
+
+
 def summary(conn: sqlite3.Connection, from_date: str | None = None, to_date: str | None = None) -> dict[str, Any]:
     where, params = _range_clause(from_date, to_date)
     settings = get_settings(conn)

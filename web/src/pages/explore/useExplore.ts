@@ -60,6 +60,18 @@ export function useExplore() {
     if (waiting.current === 0) void load(true)
   }, [load])
 
+  /** The town the driver lives in decides the guide and where trips start, so the whole page comes back with the answer. */
+  const setHome = useCallback(async (hubId: string | null): Promise<void> => {
+    const mine = ++version.current
+    setMarkError(null)
+    try {
+      const d = await api.setExploreHome(hubId)
+      if (alive.current && mine === version.current && looksRight(d)) setBase(d)
+    } catch (e) {
+      if (alive.current) setMarkError(`Your town was not saved. ${(e as Error).message}`)
+    }
+  }, [])
+
   const state = useMemo(() => (base?.available ? applyMarks(base, pending) : base), [base, pending])
-  return { state, error, reload: () => load(), mark, markError, clearMarkError: () => setMarkError(null) }
+  return { state, error, reload: () => load(), mark, setHome, markError, clearMarkError: () => setMarkError(null) }
 }

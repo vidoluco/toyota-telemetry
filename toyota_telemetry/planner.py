@@ -73,6 +73,8 @@ KEYWORDS = {
     "quirky": "strano strana strani strane curioso curiosa curiosi curiose curiosita insolito insolita insoliti insolite bizzarro bizzarra"
               " strange weird quirky unusual odd bizarre offbeat funny mysterious misterioso misteriosa misterios ciudat ciudata ciudate"
               " ciudati neobisnuit neobisnuita neobisnuite inedit",
+    "story": "storie stories racconto racconti povestea povesti povestile bella+storia belle+storie great+story good+story o+poveste"
+             " aneddoto aneddoti anecdote anecdotes",
 }
 # Words that look like a keyword or a place and are not one here.
 NOT_KEYWORDS = "satu+mare baia+mare of+mine sat+and+sun sat+sun piccola+storia all+alba l+alba cel+mai+mare cea+mai+mare city+break"

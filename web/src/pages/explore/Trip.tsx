@@ -4,7 +4,7 @@ import { fmt } from '../../lib/format'
 import { PlaceStory, SeenSwitch } from './Cards'
 import { Glyph } from './ui'
 
-const facts = (r: PlanRoute) => [plural(r.days.length, 'day'), `${fmt.int(r.total_km)} km`, `${minutes(r.total_drive_min)} driving`, plural(stopsOf(r).length, 'stop')]
+const facts = (r: PlanRoute) => [plural(r.days.length, 'day'), `${fmt.int(r.total_km)} km`, `${minutes(r.total_drive_min)} driving`, plural(stopsOf(r).length, 'stop'), ...(r.fuel ? [`about ${fmt.int(r.fuel.cost)} ${r.fuel.currency} of fuel`] : [])]
 
 function NewCounties({ names }: { names: string[] }) {
   if (!names.length) return null
@@ -49,7 +49,9 @@ export function Trip({ route, day, onDay, live, onShow, onAvoid, onMark, busy }:
         </div>
       )}
       {shown.map((d) => <Day key={d.day} day={d} many={days.length > 1} live={live} onShow={onShow} onAvoid={onAvoid} onMark={onMark} busy={busy} />)}
-      <p className="small">Times assume you leave at {clock(0, DEPART_MIN)} each day. Drives are estimates without traffic.</p>
+      <p className="small">Times assume you leave at {clock(0, DEPART_MIN)} each day. Drives are estimates without traffic.
+        {route.fuel && ` Fuel is ${fmt.n1(route.fuel.litres)} l at your average of ${fmt.n1(route.fuel.l_per_100km)} l/100km${route.fuel.price_known ? '' : ', with a placeholder price: set yours at the top of the page'}.`}
+      </p>
     </div>
   )
 }

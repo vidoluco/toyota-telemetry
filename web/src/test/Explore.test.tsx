@@ -38,6 +38,22 @@ async function openTrip() {
 }
 
 describe('explore: the page', () => {
+  it('says what the fuel should cost before leaving', async () => {
+    await openTrip()
+    expect(await screen.findByText(/about 49 RON of fuel/)).toBeInTheDocument()
+    expect(screen.getByText(/5\.4 l at your average of 4\.5 l\/100km, with a placeholder price/)).toBeInTheDocument()
+  })
+  it('asks for a town when there is no guide yet, and starts from the one chosen', async () => {
+    const towns = [{ id: 'hub-north', name: 'Northton', country: 'Testland' }]
+    const ready = { ...exploreState(), home_choices: towns, start: { hub_id: 'hub-north', name: 'Northton', chosen: true } }
+    server = { ...exploreState(), available: false, country: null, start: null, home_choices: towns }
+    routes['PUT /api/explore/home'] = () => json(ready)
+    show()
+    fireEvent.change(await screen.findByLabelText('Where you live'), { target: { value: 'hub-north' } })
+    expect(await screen.findByRole('region', { name: 'Progress' })).toBeInTheDocument()
+    expect(calls.find((c) => c.key === 'PUT /api/explore/home')?.body).toEqual({ hub_id: 'hub-north' })
+    expect(screen.getByLabelText('Where you live')).toHaveValue('hub-north')
+  })
   it('has its tab after the map, no date range, and says how much is left', async () => {
     show()
     const progress = await screen.findByRole('region', { name: 'Progress' })

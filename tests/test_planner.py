@@ -54,6 +54,7 @@ ONE_WORD_PER_CATEGORY = {
     "hike": ("sentieri", "hiking", "drumeție"), "drive": ("strada panoramica", "scenic drives", "drum panoramic"),
     "beach": ("spiaggia", "beaches", "plajă"), "mine": ("miniere", "salt mines", "saline"), "food": ("vino", "wineries", "mâncare"),
     "spa": ("terme", "hot springs", "băi termale"), "history": ("storico", "ruins", "istorie"), "quirky": ("strano", "weird", "ciudat"),
+    "story": ("bella storia", "stories", "povești"),
 }
 
 

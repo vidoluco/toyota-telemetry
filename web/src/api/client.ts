@@ -60,6 +60,7 @@ type Api = {
   insights(week?: string): Promise<Digest>
   consumption(): Promise<ConsumptionReport>
   explore(): Promise<ExploreState>
+  setExploreHome(hubId: string | null): Promise<ExploreState>
   markPoi(id: string, seen: boolean | null): Promise<ExplorePoi>
   markCounty(code: string, seen: true | null): Promise<ExploreCountyMark>
   planTrip(body: ExplorePlanRequest): Promise<ExplorePlan>
@@ -93,6 +94,7 @@ const live: Api = {
   insights: (week) => http(`/insights${qs({ week })}`),
   consumption: () => http('/consumption'),
   explore: () => http('/explore'),
+  setExploreHome: (hubId) => http('/explore/home', { method: 'PUT', body: JSON.stringify({ hub_id: hubId }) }),
   markPoi: (id, seen) => http(`/explore/pois/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
   markCounty: (code, seen) => http(`/explore/counties/${encodeURIComponent(code)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
   planTrip: (body) => http('/explore/plan', { method: 'POST', body: JSON.stringify(body) }),

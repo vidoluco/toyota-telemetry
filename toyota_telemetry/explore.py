@@ -51,12 +51,14 @@ CATEGORIES = {
     "castle": "Castles", "fortress": "Fortresses", "church": "Churches", "town": "Towns", "village": "Villages",
     "museum": "Museums", "nature": "Nature", "water": "Lakes and rivers", "cave": "Caves", "hike": "Hikes",
     "drive": "Scenic drives", "beach": "Beaches", "mine": "Mines", "food": "Food and wine", "spa": "Spas",
-    "history": "History", "quirky": "Quirky",
+    "history": "History", "quirky": "Quirky", "story": "Great stories",
 }
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS explore_marks (
   country TEXT, kind TEXT, id TEXT, seen INTEGER, ts TEXT, PRIMARY KEY (country, kind, id));
+CREATE TABLE IF NOT EXISTS explore_home (
+  one INTEGER PRIMARY KEY CHECK (one = 1), country TEXT NOT NULL, hub TEXT NOT NULL);
 """
 
 Ring = list[tuple[float, float]]  # lon, lat
@@ -315,23 +317,28 @@ def coverage(conn: sqlite3.Connection) -> Coverage:
     point total is in the key because a sync can fill in the route of a trip already stored."""
     path = conn.execute("PRAGMA database_list").fetchone()[2]
     trips = tuple(conn.execute("SELECT COUNT(*), MIN(start_ts), MAX(start_ts), SUM(n_points), SUM(length_m) FROM trips").fetchone())
-    key = (path, trips, _stamp(GUIDES_DIR))
+    home = chosen_home(conn)
+    key = (path, trips, _stamp(GUIDES_DIR), home and home[0].code)
     with _lock:
         if key not in _coverage:
             if len(_coverage) >= 4:
                 _coverage.clear()
-            _coverage[key] = _compute(conn, load_guides())
+            _coverage[key] = _compute(conn, load_guides(), home[0] if home else None)
         return _coverage[key]
 
 
-def _compute(conn: sqlite3.Connection, guides: list[Guide]) -> Coverage:
+def _compute(conn: sqlite3.Connection, guides: list[Guide], chosen: Guide | None = None) -> Coverage:
+    """``chosen`` is the guide of the town the driver says they live in: it wins over the trips."""
     ends = [(r["end_lat"], r["end_lon"]) for r in
             conn.execute("SELECT end_lat, end_lon FROM trips WHERE end_lat IS NOT NULL AND end_lon IS NOT NULL")]
-    guide, counties = _pick_guide(guides, ends)
+    if chosen:
+        guide, counties = chosen, {c for lat, lon in ends if (c := chosen.county_of_stop(lat, lon))}
+    else:
+        guide, counties = _pick_guide(guides, ends)
     if guide is None:
         return Coverage(None)
     first = conn.execute("SELECT MIN(start_ts) FROM trips").fetchone()[0]
-    out = Coverage(guide, history_since=datetime.fromisoformat(first).astimezone().date().isoformat(), counties_stopped=counties)
+    out = Coverage(guide, history_since=datetime.fromisoformat(first).astimezone().date().isoformat() if first else None, counties_stopped=counties)
 
     spots: dict[tuple[int, int], tuple[float, float]] = {}  # one real point per 100 m or so
     for route in _routes(conn):
@@ -484,8 +491,38 @@ def _poi_status(p: dict[str, Any], cov: Coverage, mark: bool | None, county_mark
     return "passed" if p["id"] in cov.pois_passed or p["id"] in cov.pois_stopped else "new"
 
 
+def chosen_home(conn: sqlite3.Connection) -> tuple[Guide, dict[str, Any]] | None:
+    """The guide and town picked by hand as home. A town no longer in any guide counts as no choice."""
+    ensure_schema(conn)
+    row = conn.execute("SELECT country, hub FROM explore_home").fetchone()
+    guide = next((g for g in load_guides() if row and g.code == row["country"]), None)
+    hub = guide.hub.get(row["hub"]) if guide else None
+    return (guide, hub) if guide and hub else None
+
+
+def set_home(conn: sqlite3.Connection, hub_id: str | None) -> bool:
+    """Remember where the driver lives; None goes back to guessing it from the trips. False when unknown."""
+    ensure_schema(conn)
+    if hub_id is None:
+        conn.execute("DELETE FROM explore_home")
+    else:
+        guide = next((g for g in load_guides() if hub_id in g.hub), None)
+        if guide is None:
+            return False
+        conn.execute("INSERT OR REPLACE INTO explore_home VALUES (1, ?, ?)", (guide.code, hub_id))
+    conn.commit()
+    return True
+
+
+def home_choices() -> list[dict[str, str]]:
+    return [{"id": h["id"], "name": h["name"], "country": g.name} for g in load_guides() for h in sorted(g.hubs, key=lambda h: h["name"])]
+
+
 def _start_hub(conn: sqlite3.Connection, guide: Guide) -> dict[str, Any] | None:
-    """The hub nearest Home. Home itself never leaves this function."""
+    """The town chosen by hand, or else the hub nearest Home. Home itself never leaves this function."""
+    chosen = chosen_home(conn)
+    if chosen and chosen[0].code == guide.code:
+        return chosen[1]
     places.ensure_schema(conn)
     rows = conn.execute("SELECT lat, lon, name, auto_name FROM places ORDER BY visits DESC, id").fetchall()
     home = next((r for r in rows if (r["name"] or "").strip().lower() in HOME_NAMES), None) \
@@ -504,6 +541,7 @@ def overview(conn: sqlite3.Connection) -> dict[str, Any]:
     view = state(conn)
     if view is None:
         return {"available": False, "country": None, "history_since": None, "start": None, "hubs": [], "categories": [],
+                "home_choices": home_choices(),
                 "coverage": {"counties_total": 0, "counties_stopped": 0, "counties_crossed": 0, "area_pct": 0.0,
                              "pois_total": 0, "pois_seen": 0},
                 "counties": _collection([]), "explored": _collection([]), "pois": []}
@@ -516,7 +554,8 @@ def overview(conn: sqlite3.Connection) -> dict[str, Any]:
         "available": True,
         "country": {"code": guide.code, "name": guide.name},
         "history_since": cov.history_since,
-        "start": {"hub_id": view.start["id"], "name": view.start["name"]} if view.start else None,
+        "start": {"hub_id": view.start["id"], "name": view.start["name"], "chosen": chosen_home(conn) is not None} if view.start else None,
+        "home_choices": home_choices(),
         "hubs": [{k: h[k] for k in ("id", "name", "county", "lat", "lon")} for h in guide.hubs],
         "categories": [{"id": c, "label": label, "count": per_category[c]} for c, label in CATEGORIES.items() if per_category.get(c)],
         "coverage": {

@@ -12,6 +12,7 @@ import { getBasemap, palette, setBasemap, type Basemap } from '../map/basemap'
 import { markerLook } from '../map/exploreIcons'
 import { CountyCard, PoiCard } from './explore/Cards'
 import { ExploreMap, type Focus } from './explore/ExploreMap'
+import { HomePicker } from './explore/Home'
 import { Planner, Reading } from './explore/Planner'
 import { Sheet, snapHeight, type Snap } from './explore/Sheet'
 import { Options, Trip } from './explore/Trip'
@@ -36,12 +37,15 @@ function restore(): Session {
 const PANEL = 392, CARD = 344
 
 export function Explore() {
-  const { state, error, reload, mark, markError, clearMarkError } = useExplore()
-  if (state?.available) return <Ready state={state} mark={mark} markError={markError} clearMarkError={clearMarkError} />
+  const { state, error, reload, mark, setHome, markError, clearMarkError } = useExplore()
+  if (state?.available) return <Ready state={state} mark={mark} setHome={setHome} markError={markError} clearMarkError={clearMarkError} />
   if (state) {
     return (
       <Message title="No guide for this area yet">
         <p>Explore plans trips from a guide of places worth a detour. There is none for the area this car drives in, so there is nothing to suggest here yet.</p>
+        {!!state.home_choices?.length && <p>Do you live somewhere on this list? Choose it and the trips start from there.</p>}
+        <HomePicker state={state} onChange={(id) => void setHome(id)} />
+        {markError && <p className="notice" role="alert">{markError}</p>}
         <Link to="/map" className="btn on">Open the trip map</Link>
       </Message>
     )
@@ -65,7 +69,7 @@ function Message({ title, alert, children }: { title: string; alert?: boolean; c
   )
 }
 
-function Ready({ state, mark, markError, clearMarkError }: { state: ExploreState } & Pick<ReturnType<typeof useExplore>, 'mark' | 'markError' | 'clearMarkError'>) {
+function Ready({ state, mark, setHome, markError, clearMarkError }: { state: ExploreState } & Pick<ReturnType<typeof useExplore>, 'mark' | 'setHome' | 'markError' | 'clearMarkError'>) {
   const phone = usePhone()
   const root = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState(600)
@@ -165,6 +169,7 @@ function Ready({ state, mark, markError, clearMarkError }: { state: ExploreState
   const panel = view === 'home' ? (
     <div className="grid gap-5">
       <Progress state={state} />
+      <HomePicker state={state} onChange={(id) => { setSession((s) => ({ ...s, form: { ...s.form, start: null } })); void setHome(id) }} />
       <Planner state={state} form={form} onChange={(f) => setSession((s) => ({ ...s, form: f }))} onPlan={search} busy={busy} onFocusText={() => { if (phone) setSnap('full') }} />
       {problem}
       {plan && <button type="button" className="btn quiet justify-self-start" onClick={() => setListing(true)}>Back to the last plan</button>}

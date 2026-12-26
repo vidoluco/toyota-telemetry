@@ -30,7 +30,7 @@ export function planRoute(id: string, title: string, stops: ExplorePoi[]): PlanR
   const hub = { id: 'hub-south', name: 'Southton', lat: 45.2, lon: 21.5 }
   const ids = [hub.id, ...stops.map((s) => s.id), hub.id]
   return {
-    id, title, why: `Why ${title}.`, new_counties: ['Northland'], total_km: 120, total_drive_min: 150, total_visit_min: 60 * stops.length, warnings: ['One road is steep.'],
+    id, title, why: `Why ${title}.`, new_counties: ['Northland'], total_km: 120, total_drive_min: 150, total_visit_min: 60 * stops.length, fuel: { litres: 5.4, cost: 49, currency: 'RON', l_per_100km: 4.5, price_known: false }, warnings: ['One road is steep.'],
     days: [{
       day: 1, from: hub, to: hub, overnight: null, drive_min: 150, visit_min: 60 * stops.length, km: 120,
       legs: ids.slice(1).map((to, i) => ({ from_id: ids[i]!, to_id: to, km: 40, min: 50 + i, line: [[21.5, 45.2], [20.5, 45.5]] })),

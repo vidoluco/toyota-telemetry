@@ -30,7 +30,8 @@ class Osrm:
         self.http = httpx.Client(timeout=60, headers={"User-Agent": "toyota-telemetry-guide-build/1.0"})
         self.last = 0.0
 
-    def get(self, path: str, **params: str) -> dict[str, Any]:
+    def get(self, path: str, **params: str) -> dict[str, Any] | None:
+        """The answer, or None when the server says this very request cannot be done."""
         for attempt in range(5):
             time.sleep(max(0.0, self.last + 1.05 - time.monotonic()))
             self.last = time.monotonic()
@@ -38,6 +39,9 @@ class Osrm:
                 res = self.http.get(f"{OSRM}{path}", params=params)
                 if res.status_code == 200:
                     return res.json()
+                if res.status_code == 400:
+                    print(f"HTTP 400 {res.json().get('code')}", file=sys.stderr)
+                    return None
                 print(f"HTTP {res.status_code}, retrying", file=sys.stderr)
             except httpx.TransportError as e:
                 print(f"{type(e).__name__}, retrying", file=sys.stderr)
@@ -60,6 +64,8 @@ def table(osrm: Osrm, nodes: list[dict[str, Any]]) -> tuple[list[list[int]], lis
                            sources=";".join(map(str, range(len(a)))),
                            destinations=";".join(str(len(a) + j) for j in range(len(b))),
                            annotations="duration,distance")
+            if res is None:
+                raise SystemExit("OSRM refused a table request")
             for i, durations, distances in zip(a, res["durations"], res["distances"], strict=True):
                 for j, seconds, metres in zip(b, durations, distances, strict=True):
                     if seconds is None:
@@ -148,9 +154,21 @@ def encode(line: list[tuple[float, float]]) -> str:
 
 def roads(osrm: Osrm, nodes: list[dict[str, Any]], pairs: set[tuple[int, int]]) -> dict[str, str]:
     edges: dict[str, str] = {}
-    for walk in chains(pairs):
+    todo = chains(pairs)
+    while todo:
+        walk = todo.pop()
         res = osrm.get(f"/route/v1/driving/{coords([nodes[i] for i in walk])}",
                        steps="true", geometries="geojson", overview="false")
+        if res is None:
+            # One stop on a closed-off lane spoils the whole walk: halve it until only that leg is left.
+            if len(walk) > 2:
+                middle = len(walk) // 2
+                todo += [walk[:middle + 1], walk[middle:]]
+            else:
+                a, b = nodes[walk[0]], nodes[walk[1]]
+                print(f"no road drawn between {a['id']} and {b['id']}: straight line", file=sys.stderr)
+                edges[f"{a['id']}|{b['id']}"] = encode([(a["lat"], a["lon"]), (b["lat"], b["lon"])])
+            continue
         for i, j, leg in zip(walk, walk[1:], res["routes"][0]["legs"], strict=False):
             line = [(lat, lon) for step in leg["steps"] for lon, lat in step["geometry"]["coordinates"]]
             edges[f"{nodes[i]['id']}|{nodes[j]['id']}"] = encode(simplify(line, SIMPLIFY_DEG))

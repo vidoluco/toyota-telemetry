@@ -256,7 +256,9 @@ export type ExploreState = {
   available: boolean
   country: { code: string; name: string } | null
   history_since: string | null
-  start: { hub_id: string; name: string } | null
+  start: { hub_id: string; name: string; chosen?: boolean } | null
+  /** Towns the driver can say they live in, from every guide. Older servers do not send it. */
+  home_choices?: { id: string; name: string; country: string }[]
   hubs: ExploreHub[]
   categories: { id: string; label: string; count: number }[]
   coverage: ExploreCoverage
@@ -278,6 +280,8 @@ export type PlanDay = {
   drive_min: number; visit_min: number; km: number; legs: PlanLeg[]; stops: PlanStop[]; gmaps_url: string
 }
 export type PlanRoute = {
+  /** Estimate from the driver's own average consumption. Null before the first trip. */
+  fuel?: { litres: number; cost: number; currency: string; l_per_100km: number; price_known: boolean } | null
   id: string; title: string; why: string; new_counties: string[]; total_km: number; total_drive_min: number; total_visit_min: number
   days: PlanDay[]; warnings: string[]
 }
