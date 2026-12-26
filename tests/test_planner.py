@@ -55,7 +55,8 @@ ONE_WORD_PER_CATEGORY = {
     "beach": ("spiaggia", "beaches", "plajă"), "mine": ("miniere", "salt mines", "saline"), "food": ("vino", "wineries", "mâncare"),
     "spa": ("terme", "hot springs", "băi termale"), "history": ("storico", "ruins", "istorie"), "quirky": ("strano", "weird", "ciudat"),
     "story": ("bella storia", "stories", "povești"),
-    "view": ("belle viste", "viewpoints", "priveliști"),
+    "view": ("belle viste", "viewpoints", "priveliști"), "tent": ("in tenda", "camping", "cort"),
+    "curve": ("belle curve", "hairpins", "serpentine"),
 }
 
 

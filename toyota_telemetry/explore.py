@@ -52,6 +52,7 @@ CATEGORIES = {
     "museum": "Museums", "nature": "Nature", "water": "Lakes and rivers", "cave": "Caves", "hike": "Hikes",
     "drive": "Scenic drives", "beach": "Beaches", "mine": "Mines", "food": "Food and wine", "spa": "Spas",
     "history": "History", "quirky": "Quirky", "story": "Great stories", "view": "Viewpoints",
+    "tent": "Campsites nearby", "curve": "Twisty roads",
 }
 
 SCHEMA = """
@@ -60,6 +61,10 @@ CREATE TABLE IF NOT EXISTS explore_marks (
 CREATE TABLE IF NOT EXISTS explore_home (
   one INTEGER PRIMARY KEY CHECK (one = 1), country TEXT NOT NULL, hub TEXT NOT NULL);
 """
+
+TENT_MONTHS = (5, 6, 7, 8, 9)  # nights are too cold for an ordinary tent in the others
+CAMP_KM = 15  # a place this close to a campsite counts as "Campsites nearby"
+CAMP_NIGHT_KM = 30  # how far from the night's town a campsite may be
 
 Ring = list[tuple[float, float]]  # lon, lat
 
@@ -207,14 +212,23 @@ class Guide:
     pois: list[dict[str, Any]]
     counties: list[County]
     roads: Roads
+    camps: list[dict[str, Any]] = field(default_factory=list)
     hub: dict[str, dict[str, Any]] = field(init=False)
     poi: dict[str, dict[str, Any]] = field(init=False)
     county: dict[str, County] = field(init=False)
 
     def __post_init__(self) -> None:
         self.hub = {h["id"]: h for h in self.hubs}
+        for i, p in enumerate(self.pois):
+            if near := self.camps_near(p, CAMP_KM):
+                self.pois[i] = {**p, "categories": [*p["categories"], "tent"], "camps": near}
         self.poi = {p["id"]: p for p in self.pois}
         self.county = {c.code: c for c in self.counties}
+
+    def camps_near(self, place: dict[str, Any], km: float, most: int = 3) -> list[dict[str, Any]]:
+        """The nearest campsites, with the distance as the crow flies and what it is measured from."""
+        found = [{**c, "km": round(haversine_m(place["lat"], place["lon"], c["lat"], c["lon"]) / 1000, 1), "near": place["name"]} for c in self.camps]
+        return sorted((c for c in found if c["km"] <= km), key=lambda c: (c["km"], c["name"]))[:most]
 
     def county_at(self, lat: float, lon: float) -> str | None:
         """Smallest box first: a city county drawn inside another one must win over it."""
@@ -284,9 +298,18 @@ def _read_guide(path: Path) -> Guide | None:
         shapes = json.loads(path.with_name(f"{path.stem}_counties.geojson").read_text(encoding="utf-8"))
         roads = json.loads(path.with_name(f"{path.stem}_roads.json").read_text(encoding="utf-8"))
         counties = [_county(f) for f in shapes["features"]]
-        return Guide(main["country"], main["name"], main["hubs"], main["pois"], counties, Roads(roads))
+        return Guide(main["country"], main["name"], main["hubs"], main["pois"], counties, Roads(roads), _read_camps(path))
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         return None
+
+
+def _read_camps(path: Path) -> list[dict[str, Any]]:
+    """Campsites are an extra: a guide without them still works."""
+    try:
+        camps = json.loads(path.with_name(f"{path.stem}_camps.json").read_text(encoding="utf-8"))["camps"]
+        return [{"name": c["name"], "lat": float(c["lat"]), "lon": float(c["lon"]), "website": c.get("website")} for c in camps]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
 
 
 def _county(feature: dict[str, Any]) -> County:

@@ -1,7 +1,7 @@
 import type { ExplorePoi, PlanRoute } from '../../api/types'
-import { DEPART_MIN, clock, minutes, numberDays, plural, stopsOf, type NumberedDay, type NumberedStop } from '../../lib/explore'
+import { DEPART_MIN, clock, minutes, numberDays, plural, stopsOf, weatherLine, type NumberedDay, type NumberedStop } from '../../lib/explore'
 import { fmt } from '../../lib/format'
-import { PlaceStory, SeenSwitch } from './Cards'
+import { Camps, PlaceStory, SeenSwitch } from './Cards'
 import { Glyph } from './ui'
 
 const facts = (r: PlanRoute) => [plural(r.days.length, 'day'), `${fmt.int(r.total_km)} km`, `${minutes(r.total_drive_min)} driving`, plural(stopsOf(r).length, 'stop'), ...(r.fuel ? [`about ${fmt.int(r.fuel.cost)} ${r.fuel.currency} of fuel`] : [])]
@@ -21,6 +21,7 @@ export function Options({ routes, onOpen }: { routes: PlanRoute[]; onOpen: (id: 
             <span className="block mt-1 text-dim">{r.why}</span>
             <span className="block small num mt-2 !text-ink">{facts(r).join(' · ')}</span>
             <NewCounties names={r.new_counties} />
+            {r.days.map((d) => d.weather && <span key={d.day} className="small block mt-1">{weatherLine(d.weather)}</span>)}
           </button>
         </li>
       ))}
@@ -51,6 +52,7 @@ export function Trip({ route, day, onDay, live, onShow, onAvoid, onMark, busy }:
       {shown.map((d) => <Day key={d.day} day={d} many={days.length > 1} live={live} onShow={onShow} onAvoid={onAvoid} onMark={onMark} busy={busy} />)}
       <p className="small">Times assume you leave at {clock(0, DEPART_MIN)} each day. Drives are estimates without traffic.
         {route.fuel && ` Fuel is ${fmt.n1(route.fuel.litres)} l at your average of ${fmt.n1(route.fuel.l_per_100km)} l/100km${route.fuel.price_known ? '' : ', with a placeholder price: set yours at the top of the page'}.`}
+        {days.some((d) => d.weather) && <> The forecast is for a start next Saturday, by <a className="underline" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>, and changes until the day before. Trips in rain or snow are listed last.</>}
       </p>
     </div>
   )
@@ -64,6 +66,7 @@ function Day({ day, many, live, onShow, onAvoid, onMark, busy }: {
     <section aria-label={`Day ${day.day}`}>
       <h3 className="font-semibold text-[1.05rem]">{many ? `Day ${day.day}: ` : ''}{day.from.name}{day.to.id === day.from.id ? ' and back' : ` to ${day.to.name}`}</h3>
       <div className="small num">{fmt.int(day.km)} km · {minutes(day.drive_min)} driving · {minutes(day.visit_min)} visiting</div>
+      {day.weather && <div className="small mt-1" style={day.weather.wet ? { color: 'var(--color-accel)' } : undefined}>{weatherLine(day.weather)}</div>}
       <a className="btn on mt-2" href={day.gmaps_url} target="_blank" rel="noreferrer" aria-label={`Open in Google Maps, day ${day.day}`}>Open in Google Maps</a>
       <ol className="line mt-4">
         <li className="line-end"><span className="pin hub" aria-hidden="true" /><span>Leave {day.from.name}</span><span className="num small ml-auto">{clock(0)}</span></li>
@@ -71,6 +74,7 @@ function Day({ day, many, live, onShow, onAvoid, onMark, busy }: {
         {day.home && <li className="hop">{minutes(day.home.min)} · {fmt.int(day.home.km)} km</li>}
         <li className="line-end"><span className="pin hub" aria-hidden="true" /><span>{day.overnight ? `Sleep in ${day.overnight}` : `Back in ${day.to.name}`}</span></li>
       </ol>
+      {!!day.camps?.length && <Camps camps={day.camps} title="Sleeping in a tent" />}
     </section>
   )
 }

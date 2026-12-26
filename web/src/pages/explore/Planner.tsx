@@ -5,7 +5,9 @@ import { MONTHS } from '../../lib/format'
 import { Glyph, RemovableChip } from './ui'
 
 const DAYS: [number, string][] = [[0.5, 'Half day'], [1, '1 day'], [2, 'Weekend'], [3, '3 days']]
-const FIRST_INTERESTS = 8
+const FIRST_INTERESTS = 9
+/** Few places, but what a driver looks for first. */
+const ALWAYS_SHOWN = ['view', 'curve', 'tent']
 
 export function Planner({ state, form, onChange, onPlan, busy, onFocusText }: {
   state: ExploreState; form: PlanForm; onChange: (f: PlanForm) => void; onPlan: () => void; busy: boolean; onFocusText: () => void
@@ -15,7 +17,7 @@ export function Planner({ state, form, onChange, onPlan, busy, onFocusText }: {
   const set = (patch: Partial<PlanForm>) => onChange({ ...form, ...patch })
   const toggle = (id: string) => set({ categories: form.categories.includes(id) ? form.categories.filter((c) => c !== id) : [...form.categories, id] })
   const interests = [...state.categories].sort((a, b) => b.count - a.count)
-  const shown = allInterests ? interests : interests.filter((c, i) => i < FIRST_INTERESTS || form.categories.includes(c.id))
+  const shown = allInterests ? interests : interests.filter((c, i) => i < FIRST_INTERESTS || ALWAYS_SHOWN.includes(c.id) || form.categories.includes(c.id))
   const county = state.counties.features.find((f) => f.properties.code === form.county)?.properties
   const longer = form.daysPicked && form.days > 3
 

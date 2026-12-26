@@ -243,7 +243,10 @@ export type ConsumptionReport = {
 export type CountyStatus = 'stopped' | 'crossed' | 'new'
 export type PoiStatus = 'seen' | 'stopped' | 'passed' | 'new'
 export type ExploreHub = { id: string; name: string; county: string; lat: number; lon: number }
+export type Camp = { name: string; lat: number; lon: number; website: string | null; km: number; near: string }
 export type ExplorePoi = {
+  /** Campsites close by, nearest first. */
+  camps?: Camp[]
   id: string; name: string; name_local: string; county: string; town: string; lat: number; lon: number
   categories: string[]; story: string; tip: string; visit_min: number; months: number[]; closure: string | null
   must: 1 | 2 | 3; wikidata: string | null; sources: string[]
@@ -277,9 +280,12 @@ export type Understood = { categories: string[]; county: string | null; terms: s
 export type PlanPoint = { id: string; name: string; lat: number; lon: number }
 export type PlanLeg = { from_id: string; to_id: string; km: number; min: number; line: [number, number][] }
 export type PlanStop = { order: number; poi: ExplorePoi; arrive_after_min: number }
+/** The forecast for the worst of the day's stops, if the trip starts next Saturday. */
+export type DayWeather = { date: string; text: string; wet: boolean; rain_pct: number | null; t_min: number; t_max: number }
 export type PlanDay = {
+  weather?: DayWeather | null
   day: number; from: PlanPoint; to: PlanPoint; overnight: string | null
-  drive_min: number; visit_min: number; km: number; legs: PlanLeg[]; stops: PlanStop[]; gmaps_url: string
+  camps?: Camp[]; drive_min: number; visit_min: number; km: number; legs: PlanLeg[]; stops: PlanStop[]; gmaps_url: string
 }
 export type PlanRoute = {
   /** Estimate from the driver's own average consumption. Null before the first trip. */

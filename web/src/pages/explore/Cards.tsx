@@ -1,4 +1,4 @@
-import type { CountyProps, ExplorePoi, ExploreState } from '../../api/types'
+import type { Camp, CountyProps, ExplorePoi, ExploreState } from '../../api/types'
 import { COUNTY_STATUS, POI_STATUS, isSeen, minutes, monthsLabel, sourceHost } from '../../lib/explore'
 import { Glyph } from './ui'
 
@@ -9,6 +9,25 @@ export function SeenSwitch({ poi, onMark }: { poi: ExplorePoi; onMark: (p: Explo
 
 function Tick({ on }: { on: boolean }) {
   return <span aria-hidden="true" className={`tickbox ${on ? 'is-on' : ''}`}>{on ? '✓' : ''}</span>
+}
+
+/** Where to put up a tent. The rules are the same everywhere in the guide, so they are said here once. */
+export function Camps({ camps, title }: { camps: Camp[]; title: string }) {
+  return (
+    <section className="tip grid gap-1.5" aria-label={title}>
+      <h4 className="font-semibold flex items-center gap-1.5"><Glyph category="tent" className="w-4 h-4" />{title}</h4>
+      <ul className="grid gap-1">
+        {camps.map((c) => (
+          <li key={`${c.name}${c.lat}`} className="flex flex-wrap items-baseline gap-x-3">
+            <a className="underline tapline" href={`https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}`} target="_blank" rel="noreferrer" aria-label={`${c.name} on Google Maps`}>{c.name}</a>
+            {c.website && sourceHost(c.website) && <a className="small underline tapline" href={c.website} target="_blank" rel="noreferrer" aria-label={`Website of ${c.name}`}>Website</a>}
+            <span className="small num">{Math.max(1, Math.round(c.km))} km from {c.near}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="small">Call before you go: the list comes from <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> and may be out of date. Bear country: keep food and rubbish shut in the car, never in the tent. In protected areas you can only camp where it is marked.</p>
+    </section>
+  )
 }
 
 /** The part of a place worth reading: shared by the card and the stops of a trip. */
@@ -39,6 +58,7 @@ export function PoiCard({ poi, state, onMark, onAgain, onCounty }: { poi: Explor
       </div>
       <div className="flex flex-wrap gap-1.5">{poi.categories.map((c) => <span key={c} className="chip inline-flex items-center gap-1"><Glyph category={c} className="w-3.5 h-3.5" />{label(c)}</span>)}</div>
       <PlaceStory poi={poi} />
+      {!!poi.camps?.length && <Camps camps={poi.camps} title="With a tent, May to September" />}
       <dl className="grid grid-cols-2 gap-2">
         <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Good months</dt><dd className="font-semibold">{monthsLabel(poi.months)}</dd></div>
         <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Time to visit</dt><dd className="font-semibold">{minutes(poi.visit_min)}</dd></div>

@@ -1176,7 +1176,8 @@
     "drive",
     "nature",
     "story",
-    "view"
+    "view",
+    "curve"
    ],
    "story": "Shepherds from Sibiu drove their flocks over this ridge on a track called the Devil's Path. In the 1930s it became a road, King Carol II drove its whole length to open it in 1939, and people switched to calling it the King's Road. Then it slid back into gravel until asphalt arrived around 2009. At 2,145 metres Urdele is the highest road pass in Romania, higher than the Transfăgărășan.",
    "tip": "Only open in daytime hours, even in summer. Fill the tank in Novaci, take a jacket, and check the road authority's notice that morning: fog and snow close it.",
@@ -3873,7 +3874,8 @@
     "nature",
     "water",
     "story",
-    "view"
+    "view",
+    "curve"
    ],
    "story": "Soldiers with almost no training in explosives blasted this road through the mountains, and it opened in 1974. Officially 40 of them died. The workers spoke of hundreds. At the top, 2,034 metres up, the lake has a dark memory of its own: on 17 April 1977 an avalanche killed 23 skiers here, 19 of them pupils from one school in Sibiu. Most winters an ice hotel is built on the shore.",
    "tip": "In summer drive up before nine or after five to dodge the queues. In winter leave the car at Bâlea Cascadă and take the cable car, which stops in strong wind.",
@@ -7566,7 +7568,8 @@
    "lon": 25.81894,
    "categories": [
     "nature",
-    "drive"
+    "drive",
+    "curve"
    ],
    "story": "The road between Moldavia and Transylvania squeezes through a crack in the mountains. The Bicaz stream cut it, and the walls rise so close and so high that at the narrowest part, called the Neck of Hell, you drive in shade at noon. Just above it lies Lacul Roșu, the Red Lake, made in 1838, when an earthquake brought down a hillside and drowned a forest. The tree trunks still stick out of the water.",
    "tip": "Park at one end and walk part of it, watching for cars. Go early in summer, because souvenir stalls and traffic fill the narrow section by midday.",
@@ -8446,7 +8449,8 @@
     "quirky",
     "nature",
     "story",
-    "view"
+    "view",
+    "curve"
    ],
    "story": "In the novel, Dracula's coach picks up Jonathan Harker at the Borgo Pass. Bram Stoker never came here: he most likely found the name on a map. In 1976 somebody closed the circle and built a hotel on the pass that tries to look like the castle he had imagined, and after 1989 it took the name too. The real thing outside is better, an empty road at 1,200 metres between forests and haystacks.",
    "tip": "The pass is on the main road from Bistrița to Vatra Dornei. Have a coffee at the hotel for the kitsch, then walk up to the big metal cross.",
@@ -8589,7 +8593,8 @@
    "categories": [
     "view",
     "drive",
-    "nature"
+    "nature",
+    "curve"
    ],
    "story": "The DN1 fills up every Sunday, and just east of it the old DN1A climbs through the forest almost empty. At about 1,270 metres it comes out on open grass, with the long Bratocea ridge running off towards the Ciucaș and its rock towers. One group of them is called Tigăile Mari, the Big Pans. The highest top of the massif is 1,954 metres, and the marked paths to it start on this road.",
    "tip": "There is a car park at the top. Walk ten minutes up the grass on the Ciucaș side for the wide view. Lorries over 7.5 tonnes are sent this way, so take the bends with patience.",
@@ -8778,7 +8783,8 @@
     "view",
     "drive",
     "quirky",
-    "story"
+    "story",
+    "curve"
    ],
    "story": "A giant stone hand sticks up at the top of the pass, palm open, as if to stop the traffic. It belongs to the road builders. Two teams worked towards each other from opposite sides of the ridge, and in 1968 they met up here and shook hands. From the hand, at 1,109 metres, the forested ridges of Bucovina roll away one behind the other.",
    "tip": "It is on the DN17A between the painted monasteries of Sucevița and Moldovița, so it costs you no detour. Winter tyres from November.",
@@ -8815,7 +8821,8 @@
    "categories": [
     "view",
     "drive",
-    "nature"
+    "nature",
+    "curve"
    ],
    "story": "This is the door between Maramureș and Bucovina, 1,416 metres up. On one side stand the Rodna Mountains, with snow in the gullies well into spring, on the other the Maramureș Mountains and the border with Ukraine behind them. You leave a land of tall wooden steeples and come down into one of painted walls.",
    "tip": "The DN18 is paved, but check the road report before crossing in winter. Fuel up in Borșa.",
@@ -9095,6 +9102,184 @@
    "sources": [
     "https://adevarul.ro/stil-de-viata/calatorii/secretele-dealului-vulcanic-cu-forma-ciudata-2379357.html",
     "https://en.wikipedia.org/wiki/M%C4%83gura_Uroiului"
+   ]
+  },
+  {
+   "id": "poiana-brasov-rally-road",
+   "name": "The Poiana Brașov Rally Road",
+   "name_local": "DN1E, Poiana la deal",
+   "county": "brasov",
+   "town": "Poiana Brașov",
+   "lat": 45.5967,
+   "lon": 25.55618,
+   "categories": [
+    "curve",
+    "drive",
+    "story"
+   ],
+   "story": "Rally drivers call it Poiana la deal, Poiana uphill, and they have raced it every year since 1971, longer than any other stage in Romania. The first races up to Poiana were in 1936, on the old road. This one opened in November 1964 in front of the communist leader Gheorghiu-Dej, and the engineers had asked local hikers which way was the most beautiful. It has fast bends, tight bends, and hardly a straight. The other side, down to Râșnov, twists just as much.",
+   "tip": "Drive it early in the morning, up from Brașov and down to Râșnov: about 22 km with some 65 real bends. Going down, use B in a hybrid so the brakes stay cool. It closes on race weekends.",
+   "visit_min": 45,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "closure": null,
+   "must": 3,
+   "wikidata": null,
+   "sources": [
+    "https://adevarul.ro/stiri-locale/brasov/cea-mai-veche-si-mai-vizionata-proba-de-raliu-din-2126044.html",
+    "https://financiarul.ro/actualitate/drumul-spre-poiana-brasov-a-implinit-50-de-ani-de-la-inaugurare/"
+   ]
+  },
+  {
+   "id": "transbucegi-dichiu",
+   "name": "Transbucegi",
+   "name_local": "Transbucegi, DJ713",
+   "county": "dambovita",
+   "town": "Moroeni",
+   "lat": 45.32692,
+   "lon": 25.46303,
+   "categories": [
+    "curve",
+    "drive",
+    "view",
+    "nature"
+   ],
+   "story": "Everybody queues for the cable car on the Prahova side, while this road quietly climbs the back of the same mountain. It opened in 2013, after three years of work, as the third of Romania's high roads. It leaves the DN71 between Sinaia and Târgoviște, goes up through the forest, and comes out above the trees at Dichiu, with the plateau in front of you. The tarmac ends in a car park at 1,925 metres. From there you walk.",
+   "tip": "The road is a dead end: 16 km up and the same way back. The unpaved part after the car park is closed to cars. Fog comes in fast, even in July.",
+   "visit_min": 90,
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "closure": "Snow usually shuts the upper part from November to May",
+   "must": 2,
+   "wikidata": null,
+   "sources": [
+    "https://www.dangerousroads.org/eastern-europe/romania/4812-transbucegi.html"
+   ]
+  },
+  {
+   "id": "transrarau",
+   "name": "Transrarău, the Treasure Road",
+   "name_local": "Transrarău, DJ175B",
+   "county": "suceava",
+   "town": "Pojorâta",
+   "lat": 47.45352,
+   "lon": 25.54464,
+   "categories": [
+    "curve",
+    "drive",
+    "view",
+    "story"
+   ],
+   "story": "Around 1541, the story goes, Prince Petru Rareș hid his family and his treasure up here from Tatar raiders. His wife Elena took their son into a cave and prayed, and the mountain dropped its rocks on the raiders and on the treasure too. The boulders are the Lady's Stones, Pietrele Doamnei, and the gold is still supposed to be under them. The road, repaved in 2014, crosses the massif at 1,400 metres on 26 narrow, very bendy kilometres.",
+   "tip": "Drive it from Pojorâta to Chiril. The limit is 30 km/h on the narrow part and cars going uphill have priority.",
+   "visit_min": 75,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "closure": "Low priority for snow ploughs, so often blocked from November to April",
+   "must": 3,
+   "wikidata": null,
+   "sources": [
+    "https://www.dangerousroads.org/eastern-europe/romania/5265-transrarau-road.html",
+    "https://www.gandul.ro/actualitate/la-fel-de-frumos-ca-transalpina-sau-transfagarasan-drumul-comorilor-traseul-superb-stiut-de-putini-romani-19840590"
+   ]
+  },
+  {
+   "id": "gutai-pass",
+   "name": "Gutâi Pass",
+   "name_local": "Pasul Gutâi",
+   "county": "maramures",
+   "town": "Baia Sprie",
+   "lat": 47.70014,
+   "lon": 23.78012,
+   "categories": [
+    "curve",
+    "drive",
+    "story"
+   ],
+   "story": "The hairpins on the south side were made for an ambush, and the right man lived here. Grigore Pintea, born in 1670 to a family of small nobles, became the outlaw of these forests, and the ballads say he robbed the rich to help the poor. He was shot at the gate of Baia Mare in 1703, and people still say his money is in a cave up here. His monument stands on a bend near the top. His iron shirt and helmet are kept in the church at Budești.",
+   "tip": "The bendy half is the climb from Baia Sprie to the pass, 993 metres up. The road is open all year, with short closures after heavy snow.",
+   "visit_min": 40,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "closure": null,
+   "must": 2,
+   "wikidata": null,
+   "sources": [
+    "https://www.dangerousroads.org/eastern-europe/romania/10433-pasul-gutai.html",
+    "https://en.wikipedia.org/wiki/Pintea_the_Brave"
+   ]
+  },
+  {
+   "id": "rucar-bran-pass",
+   "name": "Rucăr to Bran, over Giuvala Pass",
+   "name_local": "Pasul Giuvala, DN73",
+   "county": "brasov",
+   "town": "Fundata",
+   "lat": 45.43682,
+   "lon": 25.27297,
+   "categories": [
+    "curve",
+    "drive",
+    "view",
+    "history"
+   ],
+   "story": "For centuries this was a border, and the bends were business. The Saxons of Brașov built Bran Castle in 1382 to guard the pass, and in 1413 the prince of Wallachia opened a customs post on it to tax every cart. The traders have gone, the bends have stayed: about 34 km between Rucăr and Bran, over a crest at around 1,300 metres, with Piatra Craiului on one side and the Bucegi on the other.",
+   "tip": "The best bends are on the climb from Moieciu to Fundata. Lorries and Sunday traffic spoil it, so go early.",
+   "visit_min": 45,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "closure": null,
+   "must": 2,
+   "wikidata": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruc%C4%83r%E2%80%93Bran_Pass"
    ]
   }
  ]

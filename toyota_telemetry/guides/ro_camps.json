@@ -1,0 +1,1019 @@
+{
+ "source": "OpenStreetMap contributors, ODbL",
+ "camps": [
+  {
+   "name": "7 Izvoare",
+   "lat": 44.91811,
+   "lon": 22.44019,
+   "website": null
+  },
+  {
+   "name": "Albamont",
+   "lat": 46.46736,
+   "lon": 23.57672,
+   "website": null
+  },
+  {
+   "name": "Arca Rafting Camp",
+   "lat": 45.35453,
+   "lon": 26.34171,
+   "website": "https://outdoor-events.ro/produs/arca-rafting-camp/"
+  },
+  {
+   "name": "Aviator",
+   "lat": 45.39291,
+   "lon": 25.53955,
+   "website": "http://ecamping.ro"
+  },
+  {
+   "name": "Babou Maramureș",
+   "lat": 47.746,
+   "lon": 23.89331,
+   "website": "https://www.baboumaramures.com/"
+  },
+  {
+   "name": "Beach Please Camping",
+   "lat": 43.96774,
+   "lon": 28.64538,
+   "website": null
+  },
+  {
+   "name": "Cabana Carolina",
+   "lat": 45.86178,
+   "lon": 23.58094,
+   "website": null
+  },
+  {
+   "name": "Cabana Curmătura",
+   "lat": 45.54974,
+   "lon": 25.25522,
+   "website": null
+  },
+  {
+   "name": "Campare Piatra Lată",
+   "lat": 46.96187,
+   "lon": 25.94936,
+   "website": null
+  },
+  {
+   "name": "Camping & Glamping Amonte",
+   "lat": 45.80509,
+   "lon": 23.6211,
+   "website": "https://amonte.ro"
+  },
+  {
+   "name": "Camping 125",
+   "lat": 47.32885,
+   "lon": 25.11879,
+   "website": null
+  },
+  {
+   "name": "Camping 2 Mai",
+   "lat": 43.78795,
+   "lon": 28.58008,
+   "website": "https://camping2mai.ro/"
+  },
+  {
+   "name": "Camping Ananas",
+   "lat": 45.7065,
+   "lon": 24.10518,
+   "website": "https://www.ananas7b.de/"
+  },
+  {
+   "name": "Camping Antonyo",
+   "lat": 47.67151,
+   "lon": 22.45545,
+   "website": "http://cazare-strand-carei.blogspot.com/"
+  },
+  {
+   "name": "Camping Aquaris",
+   "lat": 46.2235,
+   "lon": 24.79708,
+   "website": "https://aquariscamp.net/"
+  },
+  {
+   "name": "Camping Arakis",
+   "lat": 43.75064,
+   "lon": 28.57416,
+   "website": "https://www.pursisimpluvama.com/"
+  },
+  {
+   "name": "Camping Area Voronet",
+   "lat": 47.50514,
+   "lon": 25.8728,
+   "website": null
+  },
+  {
+   "name": "Camping Arieseni",
+   "lat": 46.47811,
+   "lon": 22.75352,
+   "website": null
+  },
+  {
+   "name": "Camping Aurel Vlaicu",
+   "lat": 45.91443,
+   "lon": 23.27952,
+   "website": "http://campingaurelvlaicu.ro/"
+  },
+  {
+   "name": "Camping Autoturist",
+   "lat": 47.34803,
+   "lon": 25.34858,
+   "website": null
+  },
+  {
+   "name": "Camping Aventura",
+   "lat": 45.68823,
+   "lon": 22.86009,
+   "website": null
+  },
+  {
+   "name": "Camping Baleia",
+   "lat": 45.50174,
+   "lon": 23.09583,
+   "website": null
+  },
+  {
+   "name": "Camping Bistra",
+   "lat": 46.92569,
+   "lon": 25.88813,
+   "website": null
+  },
+  {
+   "name": "Camping Bradova - Bârsana",
+   "lat": 47.83817,
+   "lon": 24.05308,
+   "website": "https://cucortu.ro/camping/camping-bradova-barsana/104"
+  },
+  {
+   "name": "Camping București Belvedere",
+   "lat": 44.37641,
+   "lon": 25.96722,
+   "website": "https://campingbucuresti.ro/"
+  },
+  {
+   "name": "Camping Burluși",
+   "lat": 45.1113,
+   "lon": 24.52021,
+   "website": null
+  },
+  {
+   "name": "Camping Bya",
+   "lat": 44.32404,
+   "lon": 28.63415,
+   "website": null
+  },
+  {
+   "name": "Camping Băile Valea nustiucum",
+   "lat": 47.61483,
+   "lon": 24.01443,
+   "website": null
+  },
+  {
+   "name": "Camping COLINA FARM",
+   "lat": 45.02904,
+   "lon": 25.94915,
+   "website": null
+  },
+  {
+   "name": "Camping Carmena",
+   "lat": 46.98653,
+   "lon": 21.98613,
+   "website": null
+  },
+  {
+   "name": "Camping Cezar",
+   "lat": 43.74738,
+   "lon": 28.56991,
+   "website": null
+  },
+  {
+   "name": "Camping Cheile Trascăului",
+   "lat": 46.37433,
+   "lon": 23.58378,
+   "website": null
+  },
+  {
+   "name": "Camping Cheile Turzii",
+   "lat": 46.56037,
+   "lon": 23.69283,
+   "website": "https://turism-cheile-turzii.ro/campare-cheile-turzii/"
+  },
+  {
+   "name": "Camping Ciungani",
+   "lat": 46.18655,
+   "lon": 22.49566,
+   "website": null
+  },
+  {
+   "name": "Camping Colibita",
+   "lat": 47.16598,
+   "lon": 24.90095,
+   "website": null
+  },
+  {
+   "name": "Camping Countryside Retezat",
+   "lat": 45.48214,
+   "lon": 22.92045,
+   "website": null
+  },
+  {
+   "name": "Camping Curtea Larga",
+   "lat": 46.13936,
+   "lon": 24.78933,
+   "website": null
+  },
+  {
+   "name": "Camping Dan Pescarul",
+   "lat": 45.04036,
+   "lon": 29.1562,
+   "website": "https://camping-dan-pescarul.ro/"
+  },
+  {
+   "name": "Camping Danubius",
+   "lat": 45.19061,
+   "lon": 28.80301,
+   "website": "https://campingdanubius.ro/"
+  },
+  {
+   "name": "Camping De oude walnoot - Turda",
+   "lat": 46.54256,
+   "lon": 23.76565,
+   "website": null
+  },
+  {
+   "name": "Camping Delta",
+   "lat": 45.03771,
+   "lon": 29.16644,
+   "website": null
+  },
+  {
+   "name": "Camping Deni",
+   "lat": 46.30931,
+   "lon": 23.74082,
+   "website": null
+  },
+  {
+   "name": "Camping Doua Lumi (Blăjel)",
+   "lat": 46.20984,
+   "lon": 24.32497,
+   "website": null
+  },
+  {
+   "name": "Camping Dracula",
+   "lat": 45.34999,
+   "lon": 24.63308,
+   "website": "https://www.campingdracula.ro/"
+  },
+  {
+   "name": "Camping Dragomirna Suceava",
+   "lat": 47.75649,
+   "lon": 26.2255,
+   "website": null
+  },
+  {
+   "name": "Camping Eti",
+   "lat": 46.97804,
+   "lon": 25.56907,
+   "website": null
+  },
+  {
+   "name": "Camping Fain",
+   "lat": 46.93513,
+   "lon": 25.0832,
+   "website": null
+  },
+  {
+   "name": "Camping Green Place",
+   "lat": 47.77911,
+   "lon": 23.93117,
+   "website": null
+  },
+  {
+   "name": "Camping Gyopár",
+   "lat": 46.4713,
+   "lon": 23.58278,
+   "website": "http://www.gyoparpanzio.hu"
+  },
+  {
+   "name": "Camping Hacienda",
+   "lat": 43.79062,
+   "lon": 28.57757,
+   "website": null
+  },
+  {
+   "name": "Camping Hercules",
+   "lat": 44.86917,
+   "lon": 22.38845,
+   "website": "https://www.eurocampings.co.uk/romania/baile-herculane/camping-hercules-117087/"
+  },
+  {
+   "name": "Camping Holiday GPM Mamaia Nord",
+   "lat": 44.2744,
+   "lon": 28.61969,
+   "website": "http://www.gpm.ro/GPMCamping/index.php"
+  },
+  {
+   "name": "Camping Honigberg",
+   "lat": 45.71449,
+   "lon": 25.684,
+   "website": "https://harmaninfo.com/en/camping-honigberg/"
+  },
+  {
+   "name": "Camping Hóvirág",
+   "lat": 46.9777,
+   "lon": 25.56965,
+   "website": null
+  },
+  {
+   "name": "Camping Internațional",
+   "lat": 45.77027,
+   "lon": 21.26643,
+   "website": "http://www.campinginternational.ro/"
+  },
+  {
+   "name": "Camping Irimescu",
+   "lat": 46.97707,
+   "lon": 25.57178,
+   "website": null
+  },
+  {
+   "name": "Camping KRAUS",
+   "lat": 43.95895,
+   "lon": 28.63797,
+   "website": null
+  },
+  {
+   "name": "Camping La Andrei",
+   "lat": 46.99846,
+   "lon": 25.91741,
+   "website": null
+  },
+  {
+   "name": "Camping La Cetate",
+   "lat": 45.88926,
+   "lon": 22.89266,
+   "website": null
+  },
+  {
+   "name": "Camping La Doi Sturioni",
+   "lat": 45.03628,
+   "lon": 29.1664,
+   "website": null
+  },
+  {
+   "name": "Camping La Gigi",
+   "lat": 45.57235,
+   "lon": 25.452,
+   "website": null
+  },
+  {
+   "name": "Camping La Gradina",
+   "lat": 46.43586,
+   "lon": 26.39294,
+   "website": "https://www.camping-lagradina.com/"
+  },
+  {
+   "name": "Camping La Hangar",
+   "lat": 45.34713,
+   "lon": 26.71012,
+   "website": "http://www.campercontact.de/campersite/detail/id/23386"
+  },
+  {
+   "name": "Camping La Mal Pirivoli",
+   "lat": 44.31616,
+   "lon": 28.63101,
+   "website": null
+  },
+  {
+   "name": "Camping La Mariana",
+   "lat": 43.7512,
+   "lon": 28.57106,
+   "website": null
+  },
+  {
+   "name": "Camping Lac Murighiol",
+   "lat": 45.04131,
+   "lon": 29.15658,
+   "website": "http://www.campinglacmurighiol.ro/"
+  },
+  {
+   "name": "Camping Lacu Roșu",
+   "lat": 46.77962,
+   "lon": 25.75324,
+   "website": null
+  },
+  {
+   "name": "Camping Lotrioara",
+   "lat": 45.56471,
+   "lon": 24.23788,
+   "website": null
+  },
+  {
+   "name": "Camping Lotus Tăşnad",
+   "lat": 47.47208,
+   "lon": 22.56285,
+   "website": null
+  },
+  {
+   "name": "Camping MHT",
+   "lat": 43.82939,
+   "lon": 28.58392,
+   "website": "https://camping-mht.ro/"
+  },
+  {
+   "name": "Camping Montana",
+   "lat": 44.86829,
+   "lon": 22.40888,
+   "website": null
+  },
+  {
+   "name": "Camping Mădălina Cinciș",
+   "lat": 45.68547,
+   "lon": 22.87141,
+   "website": null
+  },
+  {
+   "name": "Camping Mărtești",
+   "lat": 46.35866,
+   "lon": 22.86334,
+   "website": null
+  },
+  {
+   "name": "Camping Noroc",
+   "lat": 47.58382,
+   "lon": 23.56596,
+   "website": "https://www.campingnoroc.com"
+  },
+  {
+   "name": "Camping Otilia",
+   "lat": 44.04835,
+   "lon": 28.60227,
+   "website": null
+  },
+  {
+   "name": "Camping Pelican",
+   "lat": 45.09618,
+   "lon": 29.07618,
+   "website": null
+  },
+  {
+   "name": "Camping Pensiunea Cheile Rasnoavei",
+   "lat": 45.54705,
+   "lon": 25.50837,
+   "website": "http://www.pensiuneacheilerasnoavei.ro"
+  },
+  {
+   "name": "Camping Perla Lacului",
+   "lat": 46.59753,
+   "lon": 25.07801,
+   "website": null
+  },
+  {
+   "name": "Camping Petru Vodă",
+   "lat": 47.1702,
+   "lon": 26.01328,
+   "website": null
+  },
+  {
+   "name": "Camping Pietrosu Rodnei",
+   "lat": 47.63385,
+   "lon": 24.66214,
+   "website": null
+  },
+  {
+   "name": "Camping Pruni",
+   "lat": 45.69418,
+   "lon": 22.87153,
+   "website": null
+  },
+  {
+   "name": "Camping Rascalla",
+   "lat": 43.75117,
+   "lon": 28.57416,
+   "website": null
+  },
+  {
+   "name": "Camping Rast",
+   "lat": 43.85885,
+   "lon": 23.27596,
+   "website": null
+  },
+  {
+   "name": "Camping Rebis",
+   "lat": 45.21622,
+   "lon": 27.91714,
+   "website": null
+  },
+  {
+   "name": "Camping Robinson Country Club",
+   "lat": 47.06838,
+   "lon": 21.94039,
+   "website": null
+  },
+  {
+   "name": "Camping Rotarii",
+   "lat": 45.65911,
+   "lon": 24.26049,
+   "website": "https://camping.rotarii.ro"
+  },
+  {
+   "name": "Camping Route Roemenie",
+   "lat": 46.13345,
+   "lon": 21.59879,
+   "website": null
+  },
+  {
+   "name": "Camping S",
+   "lat": 44.28448,
+   "lon": 28.61985,
+   "website": null
+  },
+  {
+   "name": "Camping Salcia",
+   "lat": 45.04383,
+   "lon": 29.15506,
+   "website": null
+  },
+  {
+   "name": "Camping Sargetia-Costesti",
+   "lat": 45.67435,
+   "lon": 23.16711,
+   "website": "http://sargetia-costesti.ro/"
+  },
+  {
+   "name": "Camping Scorila",
+   "lat": 45.40039,
+   "lon": 22.53698,
+   "website": null
+  },
+  {
+   "name": "Camping Silvia",
+   "lat": 45.25567,
+   "lon": 22.294,
+   "website": null
+  },
+  {
+   "name": "Camping Slănic-Moldova",
+   "lat": 46.18877,
+   "lon": 26.41653,
+   "website": null
+  },
+  {
+   "name": "Camping Sophia",
+   "lat": 43.7537,
+   "lon": 28.56709,
+   "website": null
+  },
+  {
+   "name": "Camping Stefanos Maramureș",
+   "lat": 47.77705,
+   "lon": 23.88463,
+   "website": "https://campingstefanos.ro/"
+  },
+  {
+   "name": "Camping Strand Termal",
+   "lat": 47.67145,
+   "lon": 22.45748,
+   "website": null
+  },
+  {
+   "name": "Camping Stâna de Vale",
+   "lat": 46.60846,
+   "lon": 25.10057,
+   "website": "http://www.campingsovata.ro/"
+  },
+  {
+   "name": "Camping Tanti Elena",
+   "lat": 43.75212,
+   "lon": 28.57305,
+   "website": null
+  },
+  {
+   "name": "Camping Transylvanian",
+   "lat": 46.21669,
+   "lon": 24.66342,
+   "website": null
+  },
+  {
+   "name": "Camping Tranzit Deva",
+   "lat": 45.85642,
+   "lon": 22.95544,
+   "website": "https://centruderulote.ro/"
+  },
+  {
+   "name": "Camping Trotuș Valley",
+   "lat": 46.40101,
+   "lon": 26.48159,
+   "website": "http://www.camperland.ro/"
+  },
+  {
+   "name": "Camping Tulcea",
+   "lat": 45.18799,
+   "lon": 28.81446,
+   "website": "https://delta-camp.com/"
+  },
+  {
+   "name": "Camping Turul",
+   "lat": 46.73395,
+   "lon": 22.34547,
+   "website": "https://www.campingturul.ro/"
+  },
+  {
+   "name": "Camping Tătăuș",
+   "lat": 45.69374,
+   "lon": 22.85678,
+   "website": null
+  },
+  {
+   "name": "Camping Univers",
+   "lat": 46.14361,
+   "lon": 25.85497,
+   "website": null
+  },
+  {
+   "name": "Camping Valea Iarului",
+   "lat": 45.26161,
+   "lon": 22.86633,
+   "website": null
+  },
+  {
+   "name": "Camping Valea Zânelor",
+   "lat": 45.84165,
+   "lon": 26.21563,
+   "website": null
+  },
+  {
+   "name": "Camping Valhalla",
+   "lat": 46.62913,
+   "lon": 22.38171,
+   "website": null
+  },
+  {
+   "name": "Camping Varalja",
+   "lat": 46.72931,
+   "lon": 25.64451,
+   "website": null
+  },
+  {
+   "name": "Camping Veverița Buziaș",
+   "lat": 45.64672,
+   "lon": 21.59551,
+   "website": null
+  },
+  {
+   "name": "Camping Vladimir",
+   "lat": 47.49582,
+   "lon": 25.25884,
+   "website": null
+  },
+  {
+   "name": "Camping Voina",
+   "lat": 45.44419,
+   "lon": 25.04328,
+   "website": "https://campingvoina.ro/"
+  },
+  {
+   "name": "Camping Zamolxe",
+   "lat": 45.51343,
+   "lon": 22.77233,
+   "website": "http://www.zamolxe-sarmisegetusa.ro/index.php?cazare-sarmizegetusa=camping"
+  },
+  {
+   "name": "Camping Zori",
+   "lat": 46.14843,
+   "lon": 24.99574,
+   "website": null
+  },
+  {
+   "name": "Camping Zwaluwnest",
+   "lat": 47.11934,
+   "lon": 23.96761,
+   "website": null
+  },
+  {
+   "name": "Camping Zănoaga",
+   "lat": 45.33163,
+   "lon": 25.42805,
+   "website": null
+  },
+  {
+   "name": "Camping cheile-turzii.com",
+   "lat": 46.57204,
+   "lon": 23.66718,
+   "website": null
+  },
+  {
+   "name": "Camping donaris",
+   "lat": 45.21511,
+   "lon": 27.92324,
+   "website": null
+  },
+  {
+   "name": "Camping la Danut",
+   "lat": 46.45667,
+   "lon": 22.80711,
+   "website": "https://camping-la-danut.business.site/"
+  },
+  {
+   "name": "Camping stichting Timulazu",
+   "lat": 46.48534,
+   "lon": 24.37839,
+   "website": "https://www.timulazu.com/"
+  },
+  {
+   "name": "Camping Ștrand Tășnad",
+   "lat": 47.47184,
+   "lon": 22.56635,
+   "website": null
+  },
+  {
+   "name": "Casa Ferch",
+   "lat": 45.39536,
+   "lon": 21.22351,
+   "website": "https://www.facebook.com/Casa-Ferch-Deta-106736844416432/"
+  },
+  {
+   "name": "Cazanele Dunarii",
+   "lat": 44.68625,
+   "lon": 22.36927,
+   "website": "https://www.campingcazaneledunarii.com/"
+  },
+  {
+   "name": "Cazare Camping Mostiștea",
+   "lat": 44.22764,
+   "lon": 26.93361,
+   "website": null
+  },
+  {
+   "name": "Cazare Turnu",
+   "lat": 45.28008,
+   "lon": 24.31018,
+   "website": null
+  },
+  {
+   "name": "Colina",
+   "lat": 46.7468,
+   "lon": 23.53774,
+   "website": "https://colina.camp/"
+  },
+  {
+   "name": "Conacul Ursului",
+   "lat": 45.56968,
+   "lon": 24.61126,
+   "website": null
+  },
+  {
+   "name": "DREN CAMPING",
+   "lat": 46.18549,
+   "lon": 26.41556,
+   "website": null
+  },
+  {
+   "name": "De oude Wilg",
+   "lat": 45.78391,
+   "lon": 24.56648,
+   "website": "https://www.campingdeoudewilg.com/"
+  },
+  {
+   "name": "Edelweiss glamping and camping",
+   "lat": 43.74254,
+   "lon": 25.24086,
+   "website": null
+  },
+  {
+   "name": "Eurovelo 6 Camping Rasova",
+   "lat": 44.24888,
+   "lon": 27.94506,
+   "website": "https://www.aopte.ro/"
+  },
+  {
+   "name": "Glamping & Camping Orange Valley",
+   "lat": 45.08063,
+   "lon": 26.3923,
+   "website": null
+  },
+  {
+   "name": "Green Dolphin Camping (Delfinul)",
+   "lat": 44.89297,
+   "lon": 29.6043,
+   "website": "https://www.dolphincamping.ro/"
+  },
+  {
+   "name": "Green Resort",
+   "lat": 46.95135,
+   "lon": 22.52915,
+   "website": "https://www.greenresort.ro/"
+  },
+  {
+   "name": "Home & Garden",
+   "lat": 43.7923,
+   "lon": 24.04605,
+   "website": "https://homeandgarden128.ro/camping.html"
+  },
+  {
+   "name": "La copac",
+   "lat": 45.08492,
+   "lon": 29.08238,
+   "website": null
+  },
+  {
+   "name": "Laguna Albastră (Camping)",
+   "lat": 45.83061,
+   "lon": 24.99439,
+   "website": null
+  },
+  {
+   "name": "MC Stramba Camping & BBQ",
+   "lat": 45.72419,
+   "lon": 25.22267,
+   "website": null
+  },
+  {
+   "name": "MY Kemp",
+   "lat": 44.66048,
+   "lon": 22.10594,
+   "website": "https://visitbigr.com/"
+  },
+  {
+   "name": "Malul Mării",
+   "lat": 44.36491,
+   "lon": 28.70116,
+   "website": "https://www.malulmarii.ro/"
+  },
+  {
+   "name": "Marina Park Camping",
+   "lat": 43.75524,
+   "lon": 28.56933,
+   "website": "https://camping.marinapark.ro/"
+  },
+  {
+   "name": "Medina Camping",
+   "lat": 46.68284,
+   "lon": 25.40819,
+   "website": "http://medinacamping.ro/"
+  },
+  {
+   "name": "Mini Camping Andra",
+   "lat": 45.04011,
+   "lon": 29.15706,
+   "website": null
+  },
+  {
+   "name": "Moara de Vânt",
+   "lat": 46.6714,
+   "lon": 23.55679,
+   "website": null
+  },
+  {
+   "name": "Moo Moo Retreat Camping",
+   "lat": 45.74246,
+   "lon": 24.42449,
+   "website": "https://mooretreat.com/cazare/spatii-de-campare"
+  },
+  {
+   "name": "Moș Martin",
+   "lat": 45.45432,
+   "lon": 25.93639,
+   "website": null
+  },
+  {
+   "name": "Neptun",
+   "lat": 43.86218,
+   "lon": 28.59954,
+   "website": null
+  },
+  {
+   "name": "Nomad Camp",
+   "lat": 46.66857,
+   "lon": 25.00815,
+   "website": "http://nomadcamp.eu/"
+  },
+  {
+   "name": "Oneus Camping",
+   "lat": 43.98682,
+   "lon": 28.6411,
+   "website": null
+  },
+  {
+   "name": "Pension Camping Detonata",
+   "lat": 46.25761,
+   "lon": 23.09327,
+   "website": null
+  },
+  {
+   "name": "Pensiunea & camping Cristiana",
+   "lat": 47.60304,
+   "lon": 25.85242,
+   "website": null
+  },
+  {
+   "name": "Poieni",
+   "lat": 47.94782,
+   "lon": 23.69843,
+   "website": null
+  },
+  {
+   "name": "Popas Zodiac",
+   "lat": 43.85925,
+   "lon": 28.59895,
+   "website": "https://popaszodiac.ro/camping-zodiac-jupiter/"
+  },
+  {
+   "name": "Popasul Cârnic",
+   "lat": 45.43447,
+   "lon": 22.89345,
+   "website": null
+  },
+  {
+   "name": "Relax Camping",
+   "lat": 47.05647,
+   "lon": 25.93814,
+   "website": null
+  },
+  {
+   "name": "Retezat Retreat Camping",
+   "lat": 45.4893,
+   "lon": 22.82796,
+   "website": null
+  },
+  {
+   "name": "Sandalandia",
+   "lat": 43.74872,
+   "lon": 28.57567,
+   "website": "https://sandalandia.ro/camping/"
+  },
+  {
+   "name": "Sibiu City Camping",
+   "lat": 45.78907,
+   "lon": 24.10807,
+   "website": null
+  },
+  {
+   "name": "Strand 66 Camping Area",
+   "lat": 47.35491,
+   "lon": 22.09527,
+   "website": null
+  },
+  {
+   "name": "Teepee",
+   "lat": 44.36654,
+   "lon": 28.70137,
+   "website": "https://teepeecorbu.ro/camping/"
+  },
+  {
+   "name": "Traffic Camping",
+   "lat": 44.99676,
+   "lon": 24.61742,
+   "website": null
+  },
+  {
+   "name": "Transilvania camping",
+   "lat": 47.16437,
+   "lon": 23.84345,
+   "website": null
+  },
+  {
+   "name": "Valea Iadului Base Camp",
+   "lat": 46.90617,
+   "lon": 22.64872,
+   "website": "https://iadu.ro/"
+  },
+  {
+   "name": "Vampire Camping",
+   "lat": 45.52921,
+   "lon": 25.37028,
+   "website": "https://vampirecamping.ro/"
+  },
+  {
+   "name": "Vasskert Camping",
+   "lat": 46.59103,
+   "lon": 25.07279,
+   "website": null
+  },
+  {
+   "name": "camping Cheile Cibului",
+   "lat": 46.03667,
+   "lon": 23.17826,
+   "website": null
+  },
+  {
+   "name": "camping IC Ponor-Padiș",
+   "lat": 46.63821,
+   "lon": 22.82001,
+   "website": null
+  },
+  {
+   "name": "de Vuurplaats",
+   "lat": 47.53571,
+   "lon": 25.41586,
+   "website": "https://vuurplaats.eu/"
+  },
+  {
+   "name": "Örökzöld Camping",
+   "lat": 46.59716,
+   "lon": 25.07924,
+   "website": null
+  }
+ ]
+}

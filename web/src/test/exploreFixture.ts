@@ -32,7 +32,7 @@ export function planRoute(id: string, title: string, stops: ExplorePoi[]): PlanR
   return {
     id, title, why: `Why ${title}.`, new_counties: ['Northland'], total_km: 120, total_drive_min: 150, total_visit_min: 60 * stops.length, fuel: { litres: 5.4, cost: 49, currency: 'RON', l_per_100km: 4.5, price_known: false }, warnings: ['One road is steep.'],
     days: [{
-      day: 1, from: hub, to: hub, overnight: null, drive_min: 150, visit_min: 60 * stops.length, km: 120,
+      day: 1, weather: { date: '2027-01-02', text: 'rain', wet: true, rain_pct: 70, t_min: 1, t_max: 6 }, from: hub, to: hub, overnight: null, camps: [{ name: 'Pine Camp', lat: 45.21, lon: 21.4, website: null, km: 4.2, near: 'Southton' }], drive_min: 150, visit_min: 60 * stops.length, km: 120,
       legs: ids.slice(1).map((to, i) => ({ from_id: ids[i]!, to_id: to, km: 40, min: 50 + i, line: [[21.5, 45.2], [20.5, 45.5]] })),
       stops: stops.map((p, i) => ({ order: i + 1, poi: p, arrive_after_min: 50 + i * 111 })), gmaps_url: 'https://www.google.com/maps/dir/?api=1&destination=45.2,21.5',
     }],

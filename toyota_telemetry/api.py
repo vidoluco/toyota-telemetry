@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Resp
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictBool, field_validator
 
-from toyota_telemetry import analytics, explore, insights, places, planner, store, streets, tank
+from toyota_telemetry import analytics, explore, insights, places, planner, store, streets, tank, weather
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIST = ROOT / "web" / "dist"
@@ -330,9 +330,13 @@ def put_explore_county(code: str, body: CountyMark) -> Any:
 @app.post("/api/explore/plan")
 def post_explore_plan(body: PlanRequest) -> Any:
     try:
-        answer = planner.plan(explore.state(db()), **body.model_dump())
+        view = explore.state(db())
+        # a few more than shown, so that a wet trip can make room for a dry one
+        answer = planner.plan(view, **body.model_dump(), most=2 * planner.ROUTES)
     except planner.UnknownId as e:
         raise HTTPException(404, str(e)) from e
+    if view is not None:
+        answer["routes"] = weather.add(answer["routes"], view.guide, date.today(), body.month, planner.ROUTES)
     for route in answer["routes"]:
         route["fuel"] = analytics.fuel_for(db(), route["total_km"])
     return JSONResponse(answer)

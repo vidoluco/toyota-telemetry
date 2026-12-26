@@ -1,5 +1,5 @@
 import type {
-  ExploreCountyMark, ExplorePlanRequest, ExplorePoi, ExploreState, PlanDay, PlanLeg, PlanRoute, PlanStop, PoiStatus, Understood,
+  DayWeather, ExploreCountyMark, ExplorePlanRequest, ExplorePoi, ExploreState, PlanDay, PlanLeg, PlanRoute, PlanStop, PoiStatus, Understood,
 } from '../api/types'
 import { MONTHS } from './format'
 
@@ -52,6 +52,12 @@ export function sourceHost(url: string): string | null {
     const u = new URL(url)
     return u.protocol === 'https:' || u.protocol === 'http:' ? u.hostname.replace(/^www\./, '') : null
   } catch { return null }
+}
+
+/** "Sat 2 Jan: rain, 1 to 6°, 70% chance" */
+export function weatherLine(w: DayWeather): string {
+  const day = new Date(`${w.date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '')
+  return `${day}: ${w.text}, ${w.t_min} to ${w.t_max}°${w.wet && w.rain_pct != null ? `, ${w.rain_pct}% chance` : ''}`
 }
 
 // ---- marks: the server state plus the ticks still on their way to it

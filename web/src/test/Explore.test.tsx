@@ -38,6 +38,18 @@ async function openTrip() {
 }
 
 describe('explore: the page', () => {
+  it('says where a tent can go for the night', async () => {
+    await openTrip()
+    const camps = await screen.findByRole('region', { name: 'Sleeping in a tent' })
+    expect(within(camps).getByRole('link', { name: 'Pine Camp on Google Maps' })).toHaveAttribute('href', expect.stringContaining('query=45.21,21.4'))
+    expect(camps).toHaveTextContent('4 km from Southton')
+    expect(camps).toHaveTextContent('never in the tent')
+  })
+  it('shows the forecast of the day and who made it', async () => {
+    await openTrip()
+    expect(await screen.findByText('Sat 2 Jan: rain, 1 to 6°, 70% chance')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute('href', 'https://open-meteo.com/')
+  })
   it('says what the fuel should cost before leaving', async () => {
     await openTrip()
     expect(await screen.findByText(/about 49 RON of fuel/)).toBeInTheDocument()

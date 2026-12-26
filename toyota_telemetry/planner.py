@@ -22,7 +22,7 @@ from typing import Any, NamedTuple
 from urllib.parse import urlencode
 
 from toyota_telemetry.derive import haversine_m
-from toyota_telemetry.explore import CATEGORIES, Guide, State, is_seen
+from toyota_telemetry.explore import CAMP_NIGHT_KM, CATEGORIES, TENT_MONTHS, Guide, State, is_seen
 
 DAYS = (0.5, 1, 2, 3, 4, 5, 6, 7)
 DEFAULT_DAYS = 2.0
@@ -57,7 +57,7 @@ KEYWORDS = {
     "hike": "trekking hike hiking trail sentiero sentieri escursione escursioni camminare camminata camminate passeggiata passeggiate walk"
             " walking drumetie drumetii traseu trasee plimbare plimbari",
     "drive": "strada+panoramica strade+panoramiche scenic+drive scenic+road mountain+road mountain+pass drum+panoramic drumuri+panoramice"
-             " serpentine tornanti curve guidare drive driving condus sofat",
+             " guidare drive driving condus sofat",
     "beach": "spiaggia spiagge mare beach beaches sea seaside litoral litoralul plaja plaje plajele mar+nero marea+neagra black+sea"
              " black+sea+coast la+costa",
     "mine": "miniera miniere mine mina minele salina saline salinele salt+mine",
@@ -74,6 +74,9 @@ KEYWORDS = {
               " ciudati neobisnuit neobisnuita neobisnuite inedit",
     "story": "storie stories racconto racconti povestea povesti povestile bella+storia belle+storie great+story good+story o+poveste"
              " aneddoto aneddoti anecdote anecdotes",
+    "tent": "tenda tende campeggio campeggi campeggiare camping campsite campsites campground tent tents cort corturi cortul campare campez",
+    "curve": "curve curva tornanti tornante serpentine serpentina curbe viraje viraj twisty bends bendy hairpin hairpins curvy switchbacks"
+             " strade+divertenti strada+divertente divertirsi+alla+guida fun+to+drive fun+roads",
     "view": "panorama panorami panoramico panoramica panoramici panoramiche panoramic belvedere viewpoint viewpoints lookout view views"
             " veduta vedute bella+vista belle+viste con+vista vista+bella priveliste privelisti privelistea",
 }
@@ -412,13 +415,14 @@ class Planner:
 
         self.named = [i for i in req.named if i in self.poi]
         # Asked only for Bran Castle: the alternatives should at least be castles.
-        self.similar = [] if categories or req.words else sorted({c for i in self.named for c in self.poi[i]["categories"]})
+        self.similar = [] if categories or req.words else sorted({c for i in self.named for c in self.poi[i]["categories"]} - {"tent"})
         wanted = [p for p in self.poi.values() if p["id"] not in avoid and not
-                  (set(p["categories"]) & set(req.unwanted) - set(categories) and p["id"] not in self.named)]
+                  (set(p["categories"]) & set(req.unwanted) - {*categories, "tent"} and p["id"] not in self.named)]
         self.already_seen = [p for p in wanted if is_seen(p) and not p["again"] and not include_seen]
         unseen = [p for p in wanted if include_seen or p["again"] or not is_seen(p)]
+        self.too_cold = "tent" in categories and month not in TENT_MONTHS
         self.off_season = [p for p in unseen if month not in p["months"]]
-        self.open = sorted(p["id"] for p in unseen if month in p["months"])
+        self.open = [] if self.too_cold else sorted(p["id"] for p in unseen if month in p["months"])
         self.value = {i: self._value(self.poi[i]) for i in self.open}
         self.traits = {i: self._traits(self.poi[i]) for i in self.open}
         self.night = {i: min(self.hubs, key=lambda h: (self.roads.minutes(i, h), h)) for i in self.open}
@@ -721,8 +725,8 @@ class Planner:
 
 def plan(view: State | None, *, days: float | None = None, start: str | None = None, text: str | None = None,
          categories: list[str] | None = None, county: str | None = None, month: int | None = None, include_seen: bool = False,
-         max_drive_h: float | None = None, avoid: list[str] | None = None) -> dict[str, Any]:
-    """Up to three trips for this request. A field given explicitly wins over the text."""
+         max_drive_h: float | None = None, avoid: list[str] | None = None, most: int = ROUTES) -> dict[str, Any]:
+    """Up to ``most`` trips for this request. A field given explicitly wins over the text."""
     if view is None:
         return _nothing(Request(), "No guide covers the area where this car drives.")
     guide = view.guide
@@ -745,7 +749,7 @@ def plan(view: State | None, *, days: float | None = None, start: str | None = N
                "area": [county] if county else req.area, "include_seen": include_seen, "max_drive_h": max_drive_h, "avoid": avoid or []}
     length = days or req.days or DEFAULT_DAYS
     planner = Planner(view, req, days=length, **options)
-    found = planner.routes()
+    found = planner.routes(most)
     if not found:
         return _nothing(req, _why_nothing(planner, view, req, length, options))
     general = _general_warnings(planner, req, text, days)
@@ -758,6 +762,9 @@ def _nothing(req: Request, message: str) -> dict[str, Any]:
 
 def _why_nothing(planner: Planner, view: State, req: Request, length: float, options: dict[str, Any]) -> str:
     """Say what stands in the way, checking a longer trip before advising one."""
+    if planner.too_cold:
+        return (f"Too cold for a tent in {_month(planner.month)}: campsites are suggested from {_months(TENT_MONTHS)}."
+                " Choose another month in More options, or take “Campsites nearby” off.")
     def asked(pois: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
         return [p for p in pois if planner.in_area(p) and (not planner.has_topic or planner.on_topic(p))]
 
@@ -884,9 +891,18 @@ def _day(planner: Planner, number: int, d: Day, *, last: bool) -> dict[str, Any]
         "from": {k: where[d.start][k] for k in ("id", "name", "lat", "lon")},
         "to": {k: where[d.end][k] for k in ("id", "name", "lat", "lon")},
         "overnight": None if last else where[d.end]["name"],
+        "camps": [] if last or planner.month not in TENT_MONTHS else _camps(planner, [where[i] for i in (*d.stops[-1:], d.end)]),
         "drive_min": planner.drive_min(d), "visit_min": planner.visit_min(d.stops), "km": sum(leg["km"] for leg in legs),
         "legs": legs, "stops": stops, "gmaps_url": _maps_url([where[i] for i in d.stops] or [where[d.end]]),
     }
+
+
+def _camps(planner: Planner, places: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Campsites for the night, near the last stop of the day or near the town where it ends."""
+    best: dict[tuple[str, float], dict[str, Any]] = {}
+    for c in sorted((c for p in places for c in planner.view.guide.camps_near(p, CAMP_NIGHT_KM)), key=lambda c: (c["km"], c["name"])):
+        best.setdefault((c["name"], c["lat"]), c)
+    return list(best.values())[:3]
 
 
 def _maps_url(points: list[dict[str, Any]]) -> str:
