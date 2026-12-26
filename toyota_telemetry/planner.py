@@ -50,8 +50,7 @@ KEYWORDS = {
     "museum": "museo musei museum gallery galleries galleria gallerie muzeu muzee muzeul muzeele galerie arte art arta mostra expozitie",
     "nature": "natura nature natural naturale naturali parco parchi park parc parcul parcuri foresta foreste forest bosco boschi padure"
               " paduri padurea montagna montagne monte monti mountain munte munti muntele muntii paesaggio paesaggi landscape scenery"
-              " peisaj peisaje wildlife animali animale animals canyon gola gole gorge chei cheile valle valli valley valea delta panorama"
-              " panorami belvedere viewpoint outdoors all+aperto aer+liber",
+              " peisaj peisaje wildlife animali animale animals canyon gola gole gorge chei cheile valle valli valley valea delta outdoors all+aperto aer+liber",
     "water": "lago laghi lake lac lacuri lacul lacurile cascata cascate waterfall cascada cascade cascadele fiume fiumi river rau rauri"
              " raul raurile acqua water apa danubio danube dunare dunarea",
     "cave": "grotta grotte caverna caverne cave cavern pestera pesteri pesterile",
@@ -75,6 +74,8 @@ KEYWORDS = {
               " ciudati neobisnuit neobisnuita neobisnuite inedit",
     "story": "storie stories racconto racconti povestea povesti povestile bella+storia belle+storie great+story good+story o+poveste"
              " aneddoto aneddoti anecdote anecdotes",
+    "view": "panorama panorami panoramico panoramica panoramici panoramiche panoramic belvedere viewpoint viewpoints lookout view views"
+            " veduta vedute bella+vista belle+viste con+vista vista+bella priveliste privelisti privelistea",
 }
 # Words that look like a keyword or a place and are not one here.
 NOT_KEYWORDS = "satu+mare baia+mare of+mine sat+and+sun sat+sun piccola+storia all+alba l+alba cel+mai+mare cea+mai+mare city+break"

@@ -51,7 +51,7 @@ CATEGORIES = {
     "castle": "Castles", "fortress": "Fortresses", "church": "Churches", "town": "Towns", "village": "Villages",
     "museum": "Museums", "nature": "Nature", "water": "Lakes and rivers", "cave": "Caves", "hike": "Hikes",
     "drive": "Scenic drives", "beach": "Beaches", "mine": "Mines", "food": "Food and wine", "spa": "Spas",
-    "history": "History", "quirky": "Quirky", "story": "Great stories",
+    "history": "History", "quirky": "Quirky", "story": "Great stories", "view": "Viewpoints",
 }
 
 SCHEMA = """

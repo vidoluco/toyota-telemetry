@@ -19,6 +19,7 @@ export const GLYPHS: Record<string, string> = {
   spa: 'M3.5 14h17a8.5 7 0 0 1-17 0zM8 10c-2-2 2-3.5 0-6M12 10c-2-2 2-3.5 0-6M16 10c-2-2 2-3.5 0-6',
   history: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3.5 2',
   quirky: 'M12 3l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3-5.7-3.3-5.7 3.3 1.4-6.3L2.9 9.6l6.4-.7z',
+  view: 'M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
   story: 'M12 6.5C10 4.8 7 4 3 4v14.5c4 0 7 .8 9 2.5 2-1.7 5-2.5 9-2.5V4c-4 0-7 .8-9 2.5M12 6.5V21',
 }
 export const glyphOf = (category: string | undefined): string => GLYPHS[category ?? ''] ?? 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8'

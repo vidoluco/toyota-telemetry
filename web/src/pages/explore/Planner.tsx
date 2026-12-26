@@ -5,7 +5,7 @@ import { MONTHS } from '../../lib/format'
 import { Glyph, RemovableChip } from './ui'
 
 const DAYS: [number, string][] = [[0.5, 'Half day'], [1, '1 day'], [2, 'Weekend'], [3, '3 days']]
-const FIRST_INTERESTS = 7
+const FIRST_INTERESTS = 8
 
 export function Planner({ state, form, onChange, onPlan, busy, onFocusText }: {
   state: ExploreState; form: PlanForm; onChange: (f: PlanForm) => void; onPlan: () => void; busy: boolean; onFocusText: () => void

@@ -54,7 +54,7 @@ which errand chains you run without going home in between.
 English, Italian or Romanian ("a weekend with a good story"). It plans up to three road trips to
 places you have not been, stop by stop, with the local story, real driving times and what the fuel
 should cost at your own consumption. Places your trips already ended at are left out. Romania is the
-first guide (227 places); a guide is a few JSON files in `toyota_telemetry/guides/`, so other
+first guide (241 places); a guide is a few JSON files in `toyota_telemetry/guides/`, so other
 countries can be added.
 
 **A tank log that admits what it does not know.** The car reports the fuel level once a day as
