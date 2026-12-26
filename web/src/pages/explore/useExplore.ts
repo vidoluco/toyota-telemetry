@@ -60,6 +60,17 @@ export function useExplore() {
     if (waiting.current === 0) void load(true)
   }, [load])
 
+  /** Seen, but worth going back to. */
+  const markAgain = useCallback(async (id: string, again: boolean): Promise<void> => {
+    setMarkError(null)
+    try {
+      const poi = await api.markAgain(id, again)
+      if (alive.current) setBase((b) => b && mergePoi(b, poi))
+    } catch (e) {
+      if (alive.current) setMarkError(`That was not saved. ${(e as Error).message}`)
+    }
+  }, [])
+
   /** The town the driver lives in decides the guide and where trips start, so the whole page comes back with the answer. */
   const setHome = useCallback(async (hubId: string | null): Promise<void> => {
     const mine = ++version.current
@@ -73,5 +84,5 @@ export function useExplore() {
   }, [])
 
   const state = useMemo(() => (base?.available ? applyMarks(base, pending) : base), [base, pending])
-  return { state, error, reload: () => load(), mark, setHome, markError, clearMarkError: () => setMarkError(null) }
+  return { state, error, reload: () => load(), mark, markAgain, setHome, markError, clearMarkError: () => setMarkError(null) }
 }

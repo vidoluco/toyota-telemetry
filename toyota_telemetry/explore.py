@@ -444,6 +444,16 @@ def mark_poi(conn: sqlite3.Connection, poi_id: str, seen: bool | None) -> dict[s
     return next(p for p in view.pois if p["id"] == poi_id) if view else None
 
 
+def mark_again(conn: sqlite3.Connection, poi_id: str, again: bool) -> dict[str, Any] | None:
+    """Keep suggesting a place although it was seen: worth going back, say with somebody who was not there."""
+    guide = coverage(conn).guide
+    if guide is None or poi_id not in guide.poi:
+        return None
+    _set_mark(conn, guide, "again", poi_id, True if again else None)
+    view = state(conn)
+    return next(p for p in view.pois if p["id"] == poi_id) if view else None
+
+
 def mark_county(conn: sqlite3.Connection, code: str, seen: bool | None) -> dict[str, Any] | None:
     guide = coverage(conn).guide
     if guide is None or code not in guide.county:
@@ -475,10 +485,12 @@ def state(conn: sqlite3.Connection) -> State | None:
     if guide is None:
         return None
     marks = _marks(conn, guide, "poi")
+    again = _marks(conn, guide, "again")
     marked = {c for c, seen in _marks(conn, guide, "county").items() if seen}
     status = {c.code: "stopped" if c.code in marked or c.code in cov.counties_stopped
               else "crossed" if c.code in cov.counties_crossed else "new" for c in guide.counties}
-    pois = [{**p, "status": _poi_status(p, cov, marks.get(p["id"]), p["county"] in marked), "marked": marks.get(p["id"])}
+    pois = [{**p, "status": _poi_status(p, cov, marks.get(p["id"]), p["county"] in marked), "marked": marks.get(p["id"]),
+             "again": p["id"] in again}
             for p in guide.pois]
     return State(guide, cov, pois, status, marked, _start_hub(conn, guide))
 

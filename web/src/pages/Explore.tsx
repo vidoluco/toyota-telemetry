@@ -37,8 +37,8 @@ function restore(): Session {
 const PANEL = 392, CARD = 344
 
 export function Explore() {
-  const { state, error, reload, mark, setHome, markError, clearMarkError } = useExplore()
-  if (state?.available) return <Ready state={state} mark={mark} setHome={setHome} markError={markError} clearMarkError={clearMarkError} />
+  const { state, error, reload, mark, markAgain, setHome, markError, clearMarkError } = useExplore()
+  if (state?.available) return <Ready state={state} mark={mark} markAgain={markAgain} setHome={setHome} markError={markError} clearMarkError={clearMarkError} />
   if (state) {
     return (
       <Message title="No guide for this area yet">
@@ -69,7 +69,7 @@ function Message({ title, alert, children }: { title: string; alert?: boolean; c
   )
 }
 
-function Ready({ state, mark, setHome, markError, clearMarkError }: { state: ExploreState } & Pick<ReturnType<typeof useExplore>, 'mark' | 'setHome' | 'markError' | 'clearMarkError'>) {
+function Ready({ state, mark, markAgain, setHome, markError, clearMarkError }: { state: ExploreState } & Pick<ReturnType<typeof useExplore>, 'mark' | 'markAgain' | 'setHome' | 'markError' | 'clearMarkError'>) {
   const phone = usePhone()
   const root = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState(600)
@@ -187,7 +187,7 @@ function Ready({ state, mark, setHome, markError, clearMarkError }: { state: Exp
     </div>
   )
   const cardTitle = poi?.name ?? county?.properties.name ?? ''
-  const cardBody = poi ? <PoiCard poi={poi} state={state} onMark={markPoi} onCounty={(code) => open({ kind: 'county', code })} />
+  const cardBody = poi ? <PoiCard poi={poi} state={state} onMark={markPoi} onAgain={(p, on) => void markAgain(p.id, on)} onCounty={(code) => open({ kind: 'county', code })} />
     : county ? <CountyCard county={county.properties} state={state} onMark={markCounty} onPoi={(id) => open({ kind: 'poi', id })} onPlan={planHere} /> : null
   const cardKey = card ? (card.kind === 'poi' ? card.id : card.code) : ''
 

@@ -62,6 +62,7 @@ type Api = {
   explore(): Promise<ExploreState>
   setExploreHome(hubId: string | null): Promise<ExploreState>
   markPoi(id: string, seen: boolean | null): Promise<ExplorePoi>
+  markAgain(id: string, again: boolean): Promise<ExplorePoi>
   markCounty(code: string, seen: true | null): Promise<ExploreCountyMark>
   planTrip(body: ExplorePlanRequest): Promise<ExplorePlan>
 }
@@ -96,6 +97,7 @@ const live: Api = {
   explore: () => http('/explore'),
   setExploreHome: (hubId) => http('/explore/home', { method: 'PUT', body: JSON.stringify({ hub_id: hubId }) }),
   markPoi: (id, seen) => http(`/explore/pois/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
+  markAgain: (id, again) => http(`/explore/pois/${encodeURIComponent(id)}/again`, { method: 'PUT', body: JSON.stringify({ again }) }),
   markCounty: (code, seen) => http(`/explore/counties/${encodeURIComponent(code)}`, { method: 'PUT', body: JSON.stringify({ seen }) }),
   planTrip: (body) => http('/explore/plan', { method: 'POST', body: JSON.stringify(body) }),
 }

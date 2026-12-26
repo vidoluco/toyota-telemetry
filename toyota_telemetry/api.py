@@ -96,6 +96,10 @@ class PoiMark(BaseModel):
     seen: StrictBool | None
 
 
+class AgainMark(BaseModel):
+    again: StrictBool
+
+
 class CountyMark(BaseModel):
     seen: Literal[True] | None
 
@@ -302,6 +306,14 @@ def put_explore_home(body: HomeChoice) -> Any:
 @app.put("/api/explore/pois/{poi_id}")
 def put_explore_poi(poi_id: str, body: PoiMark) -> Any:
     p = explore.mark_poi(db(), poi_id, body.seen)
+    if p is None:
+        raise HTTPException(404, "unknown place")
+    return p
+
+
+@app.put("/api/explore/pois/{poi_id}/again")
+def put_explore_again(poi_id: str, body: AgainMark) -> Any:
+    p = explore.mark_again(db(), poi_id, body.again)
     if p is None:
         raise HTTPException(404, "unknown place")
     return p

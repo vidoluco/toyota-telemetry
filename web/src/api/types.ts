@@ -248,6 +248,8 @@ export type ExplorePoi = {
   categories: string[]; story: string; tip: string; visit_min: number; months: number[]; closure: string | null
   must: 1 | 2 | 3; wikidata: string | null; sources: string[]
   status: PoiStatus; marked: boolean | null
+  /** Seen, but still to be suggested. Older servers do not send it. */
+  again?: boolean
 }
 export type CountyProps = { code: string; name: string; status: CountyStatus; explored_pct: number; pois: number; pois_seen: number; marked: boolean }
 export type CountyCollection = GeoJSON.FeatureCollection<GeoJSON.Polygon | GeoJSON.MultiPolygon, CountyProps>

@@ -28,7 +28,7 @@ export function PlaceStory({ poi }: { poi: ExplorePoi }) {
   )
 }
 
-export function PoiCard({ poi, state, onMark, onCounty }: { poi: ExplorePoi; state: ExploreState; onMark: (p: ExplorePoi, on: boolean) => void; onCounty: (code: string) => void }) {
+export function PoiCard({ poi, state, onMark, onAgain, onCounty }: { poi: ExplorePoi; state: ExploreState; onMark: (p: ExplorePoi, on: boolean) => void; onAgain: (p: ExplorePoi, on: boolean) => void; onCounty: (code: string) => void }) {
   const county = state.counties.features.find((f) => f.properties.code === poi.county)?.properties.name ?? poi.county
   const label = (id: string) => state.categories.find((c) => c.id === id)?.label ?? id
   return (
@@ -43,7 +43,11 @@ export function PoiCard({ poi, state, onMark, onCounty }: { poi: ExplorePoi; sta
         <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Good months</dt><dd className="font-semibold">{monthsLabel(poi.months)}</dd></div>
         <div className="rounded-lg bg-white/5 px-2.5 py-1.5"><dt className="small">Time to visit</dt><dd className="font-semibold">{minutes(poi.visit_min)}</dd></div>
       </dl>
-      <div><SeenSwitch poi={poi} onMark={onMark} /></div>
+      <div className="flex flex-wrap gap-1.5">
+        <SeenSwitch poi={poi} onMark={onMark} />
+        {isSeen(poi.status) && <button type="button" className="btn" aria-pressed={!!poi.again} onClick={() => onAgain(poi, !poi.again)}><Tick on={!!poi.again} />Go back</button>}
+      </div>
+      {isSeen(poi.status) && <p className="small">{poi.again ? 'It stays in the trip suggestions.' : 'Not suggested any more. Tick “Go back” to keep it in, for example to show it to somebody.'}</p>}
     </div>
   )
 }

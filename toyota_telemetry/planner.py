@@ -415,8 +415,8 @@ class Planner:
         self.similar = [] if categories or req.words else sorted({c for i in self.named for c in self.poi[i]["categories"]})
         wanted = [p for p in self.poi.values() if p["id"] not in avoid and not
                   (set(p["categories"]) & set(req.unwanted) - set(categories) and p["id"] not in self.named)]
-        self.already_seen = [p for p in wanted if is_seen(p) and not include_seen]
-        unseen = [p for p in wanted if include_seen or not is_seen(p)]
+        self.already_seen = [p for p in wanted if is_seen(p) and not p["again"] and not include_seen]
+        unseen = [p for p in wanted if include_seen or p["again"] or not is_seen(p)]
         self.off_season = [p for p in unseen if month not in p["months"]]
         self.open = sorted(p["id"] for p in unseen if month in p["months"])
         self.value = {i: self._value(self.poi[i]) for i in self.open}
@@ -446,7 +446,7 @@ class Planner:
         return sum(w in self._texts[p["id"]] for w in self.req.words) if self._texts else 0
 
     def _value(self, p: dict[str, Any]) -> float:
-        v = MUST[p["must"]] * COUNTY_NOVELTY[self.view.county_status[p["county"]]] * POI_NOVELTY[p["status"]]
+        v = MUST[p["must"]] * COUNTY_NOVELTY[self.view.county_status[p["county"]]] * (1.0 if p["again"] else POI_NOVELTY[p["status"]])
         if self.has_topic:
             v = v * ON_TOPIC + STORY_MATCH * self._in_story(p) if self.on_topic(p) else v * OFF_TOPIC
         if not self.in_area(p):

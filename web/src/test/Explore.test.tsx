@@ -156,6 +156,15 @@ describe('explore: already seen', () => {
     expect(seen('Clockmaker Mill')).toHaveAttribute('aria-pressed', 'false')
     expect(seen('Crooked Tower')).toHaveAttribute('aria-pressed', 'true')
   })
+  it('keeps a seen place in the suggestions when asked to go back', async () => {
+    routes['PUT /api/explore/pois/baths/again'] = () => json({ ...server.pois[2]!, again: true })
+    show()
+    await openCounty('south')
+    fireEvent.click(screen.getByRole('button', { name: /Salt Baths/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Go back' }))
+    expect(await screen.findByText('It stays in the trip suggestions.')).toBeInTheDocument()
+    expect(calls.at(-1)).toEqual({ key: 'PUT /api/explore/pois/baths/again', body: { again: true } })
+  })
   it('ticks a whole county', async () => {
     routes['PUT /api/explore/counties/north'] = () => new Promise(() => {})
     show()
