@@ -384,7 +384,7 @@ def test_plan_over_http(client):
     assert r.status_code == 200
     body = r.json()
     assert set(body) == {"understood", "routes", "message"} and body["understood"]["categories"] == ["castle"]
-    assert set(body["routes"][0]) == {"id", "title", "why", "new_counties", "total_km", "total_drive_min", "total_visit_min", "days", "warnings"}
+    assert set(body["routes"][0]) == {"id", "title", "why", "new_counties", "total_km", "total_drive_min", "total_visit_min", "days", "warnings", "fuel"}
     assert body["routes"][0]["days"][0]["stops"][0]["poi"]["status"] in ("new", "passed")
     assert len(client.post("/api/explore/plan", json={"text": "tre giorni", "month": 5}).json()["routes"][0]["days"]) == 3
 
